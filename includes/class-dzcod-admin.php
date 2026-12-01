@@ -27,8 +27,48 @@ class DZCOD_Admin {
 			'communes' => __( 'Communes', 'bytecraftdz-cash-on-delivery' ),
 			'style'    => __( 'Style', 'bytecraftdz-cash-on-delivery' ),
 			'security' => __( 'Anti-spam', 'bytecraftdz-cash-on-delivery' ),
+			'leads'    => __( 'Abandoned orders', 'bytecraftdz-cash-on-delivery' ),
+			'courier'  => __( 'Courier API', 'bytecraftdz-cash-on-delivery' ),
+			'sheets'   => __( 'Google Sheets', 'bytecraftdz-cash-on-delivery' ),
 			'tools'    => __( 'Import / Export', 'bytecraftdz-cash-on-delivery' ),
 		);
+	}
+
+	/** Settings sections saved from the tabs and kept in imports. */
+	const SECTIONS = array( 'general', 'fields', 'texts', 'shipping', 'style', 'security', 'leads', 'courier', 'sheets' );
+
+	private static function tab_leads( $s ) {
+		DZCOD_Leads::admin_tab( $s );
+	}
+
+	private static function tab_courier( $s ) {
+		DZCOD_Courier::admin_tab( $s );
+	}
+
+	private static function tab_sheets( $s ) {
+		DZCOD_Sheets::admin_tab( $s );
+	}
+
+	/** Shared row/field helpers for the tabs printed by other classes. */
+	public static function field( $type, $section, $key, $value, $extra = null ) {
+		switch ( $type ) {
+			case 'checkbox':
+				return self::checkbox( $section, $key, $value, (string) $extra );
+			case 'number':
+				return self::number( $section, $key, $value, $extra ? $extra : 'min="0"' );
+			case 'select':
+				return self::select( $section, $key, $value, (array) $extra );
+			case 'textarea':
+				return self::textarea( $section, $key, $value, 4, 'large-text code' );
+			case 'password':
+				return self::text( $section, $key, $value, 'regular-text', 'password', 'autocomplete="off"' );
+			default:
+				return self::text( $section, $key, $value, 'large-text' );
+		}
+	}
+
+	public static function print_row( $label, $html, $desc = '' ) {
+		self::row( $label, $html, $desc );
 	}
 
 	public static function menu() {
@@ -81,7 +121,7 @@ class DZCOD_Admin {
 					update_option( DZCOD_Settings::COMMUNES_OPTION, DZCOD_Settings::parse_communes( $text ), false );
 					break;
 				}
-				if ( in_array( $tab, array( 'general', 'fields', 'texts', 'shipping', 'style', 'security' ), true ) ) {
+				if ( in_array( $tab, self::SECTIONS, true ) ) {
 					$saved[ $tab ] = self::sanitize_section( $tab, isset( $input[ $tab ] ) ? $input[ $tab ] : array() );
 					update_option( DZCOD_Settings::OPTION, $saved );
 				}
@@ -96,9 +136,18 @@ class DZCOD_Admin {
 					break;
 				}
 				$clean = array();
-				foreach ( array( 'general', 'fields', 'texts', 'shipping', 'style', 'security' ) as $section ) {
+				foreach ( self::SECTIONS as $section ) {
 					if ( isset( $json['settings'][ $section ] ) && is_array( $json['settings'][ $section ] ) ) {
 						$clean[ $section ] = self::sanitize_section( $section, $json['settings'][ $section ], true );
+					}
+				}
+				// Exports have no credentials: keep the ones already saved.
+				foreach ( self::SECRET_KEYS as $section => $keys ) {
+					foreach ( $keys as $key ) {
+						if ( isset( $saved[ $section ][ $key ] ) && '' !== $saved[ $section ][ $key ] && ( ! isset( $clean[ $section ][ $key ] ) || '' === $clean[ $section ][ $key ] ) ) {
+							$clean[ $section ]         = isset( $clean[ $section ] ) ? $clean[ $section ] : $saved[ $section ];
+							$clean[ $section ][ $key ] = $saved[ $section ][ $key ];
+						}
 					}
 				}
 				update_option( DZCOD_Settings::OPTION, $clean );
@@ -190,7 +239,7 @@ class DZCOD_Admin {
 				$out[ $key ] = $default;
 			} elseif ( 'success_message' === $key ) {
 				$out[ $key ] = wp_kses_post( (string) $v );
-			} elseif ( 'redirect_url' === $key ) {
+			} elseif ( in_array( $key, array( 'redirect_url', 'webhook_url', 'ecotrack_url' ), true ) ) {
 				$out[ $key ] = esc_url_raw( (string) $v );
 			} elseif ( in_array( $key, DZCOD_Settings::COLORS, true ) ) {
 				$out[ $key ] = (string) sanitize_hex_color( (string) $v );
@@ -213,6 +262,13 @@ class DZCOD_Admin {
 				'after_submit'    => array( 'thankyou', 'message', 'redirect' ),
 			),
 			'shipping' => array( 'default_type' => array( 'home', 'desk' ) ),
+			'security' => array( 'duplicate_action' => array( 'flag', 'block' ) ),
+			'courier'  => array(
+				'provider'        => array_merge( array( '' ), array_keys( DZCOD_Courier::providers() ) ),
+				'auto_send'       => array( '', 'processing', 'on-hold', 'completed' ),
+				'delivered_status' => array( 'completed', 'processing', 'on-hold' ),
+				'returned_status' => array( 'failed', 'cancelled' ),
+			),
 			'style'    => array(
 				'direction'        => array( 'rtl', 'ltr', 'auto' ),
 				'label_mode'       => array( 'above', 'hidden' ),
@@ -318,15 +374,7 @@ class DZCOD_Admin {
 		?>
 		<div class="wrap dzcod-admin">
 			<h1><?php esc_html_e( 'ByteCraftDZ Cash on Delivery for WooCommerce', 'bytecraftdz-cash-on-delivery' ); ?></h1>
-				<p class="description dzcod-credit">
-					<?php
-					printf(
-						/* translators: %s: link to the ByteCraftDZ Facebook page. */
-						esc_html__( 'Developed by ByteCraftDZ. Follow us on Facebook: %s', 'bytecraftdz-cash-on-delivery' ),
-						'<a href="https://www.facebook.com/bytecraftdz" target="_blank" rel="noopener noreferrer">facebook.com/bytecraftdz</a>'
-					);
-					?>
-				</p>
+			<?php self::brand_panel(); ?>
 			<?php self::notice(); ?>
 
 			<nav class="nav-tab-wrapper">
@@ -342,6 +390,55 @@ class DZCOD_Admin {
 					<p class="submit"><button type="submit" name="dzcod_action" value="save" class="button button-primary"><?php esc_html_e( 'Save changes', 'bytecraftdz-cash-on-delivery' ); ?></button></p>
 				<?php endif; ?>
 			</form>
+		</div>
+		<?php
+	}
+
+	/** ByteCraftDZ links, shown on this plugin's settings page only. */
+	const LINKS = array(
+		'facebook'  => 'https://www.facebook.com/bytecraftdz',
+		'messenger' => 'https://m.me/bytecraftdz',
+		'youtube'   => 'https://www.youtube.com/@bytecraftdz',
+		'tiktok'    => 'https://www.tiktok.com/@bytecraftdz',
+		'website'   => 'https://bytecraftdz.freedev.app/',
+		'hanuti'    => 'https://bytecraftdz.freedev.app/apps/hanuti/',
+	);
+
+	private static function brand_panel() {
+		$link = function ( $url, $label, $icon, $class = 'button' ) {
+			if ( '' === $url ) {
+				return;
+			}
+			echo '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">';
+			if ( $icon ) {
+				echo '<span class="dashicons ' . esc_attr( $icon ) . '" aria-hidden="true"></span> ';
+			}
+			echo esc_html( $label ) . '</a>';
+		};
+		?>
+		<div class="dzcod-brand">
+			<img class="dzcod-brand-logo" src="<?php echo esc_url( DZCOD_URL . 'assets/img/bytecraftdz-logo.svg' ); ?>" width="48" height="48" alt="ByteCraftDZ">
+			<div class="dzcod-brand-text">
+				<strong><?php esc_html_e( 'Made by ByteCraftDZ', 'bytecraftdz-cash-on-delivery' ); ?></strong>
+				<span><?php esc_html_e( 'A question, an idea or a problem? Write to us, we answer on Facebook.', 'bytecraftdz-cash-on-delivery' ); ?></span>
+			</div>
+			<div class="dzcod-brand-links">
+				<?php
+				$link( self::LINKS['facebook'], __( 'Like our Facebook page', 'bytecraftdz-cash-on-delivery' ), 'dashicons-facebook', 'button button-primary' );
+				$link( self::LINKS['messenger'], __( 'Contact us', 'bytecraftdz-cash-on-delivery' ), 'dashicons-format-chat' );
+				$link( self::LINKS['youtube'], __( 'YouTube tutorials', 'bytecraftdz-cash-on-delivery' ), 'dashicons-youtube' );
+				$link( self::LINKS['tiktok'], 'TikTok', 'dashicons-video-alt3' );
+				$link( self::LINKS['website'], __( 'Our website', 'bytecraftdz-cash-on-delivery' ), 'dashicons-admin-site-alt3' );
+				?>
+			</div>
+			<div class="dzcod-hanuti">
+				<span class="dashicons dashicons-store" aria-hidden="true"></span>
+				<div class="dzcod-hanuti-text">
+					<strong><?php esc_html_e( 'Do you also run a shop? Try Hanuti', 'bytecraftdz-cash-on-delivery' ); ?></strong>
+					<span><?php esc_html_e( 'Our point of sale software for Algerian shops: till, stock, customer credit, suppliers and reports. Arabic and French, works without internet on Windows.', 'bytecraftdz-cash-on-delivery' ); ?></span>
+				</div>
+				<?php $link( self::LINKS['hanuti'], __( 'Free 30-day trial', 'bytecraftdz-cash-on-delivery' ), '' ); ?>
+			</div>
 		</div>
 		<?php
 	}
@@ -660,6 +757,11 @@ class DZCOD_Admin {
 			'msg_error'          => __( 'Error: generic', 'bytecraftdz-cash-on-delivery' ),
 			'msg_blocked'        => __( 'Error: blocked customer', 'bytecraftdz-cash-on-delivery' ),
 			'msg_limit'          => __( 'Error: too many orders', 'bytecraftdz-cash-on-delivery' ),
+			'msg_duplicate'      => __( 'Error: duplicate order', 'bytecraftdz-cash-on-delivery' ),
+			'txt_offers'         => __( 'Quantity offers: title', 'bytecraftdz-cash-on-delivery' ),
+			'txt_offer_qty'      => __( 'Quantity offers: quantity (%d = number)', 'bytecraftdz-cash-on-delivery' ),
+			'txt_save'           => __( 'Quantity offers: "save" label', 'bytecraftdz-cash-on-delivery' ),
+			'txt_consent'        => __( 'Abandoned orders: consent notice under the form', 'bytecraftdz-cash-on-delivery' ),
 			'txt_added'          => __( 'Cart: product added', 'bytecraftdz-cash-on-delivery' ),
 			'txt_view_cart'      => __( 'Cart: "view cart" link', 'bytecraftdz-cash-on-delivery' ),
 			'txt_cart_items'     => __( 'Cart: items title', 'bytecraftdz-cash-on-delivery' ),
@@ -802,12 +904,42 @@ class DZCOD_Admin {
 			self::number( 'security', 'limit_orders', $sec['limit_orders'], 'min="0"' ) . ' ' . esc_html__( 'orders every', 'bytecraftdz-cash-on-delivery' ) . ' ' . self::number( 'security', 'limit_hours', $sec['limit_hours'], 'min="0"' ) . ' ' . esc_html__( 'hours', 'bytecraftdz-cash-on-delivery' ),
 			__( '0 = unlimited.', 'bytecraftdz-cash-on-delivery' )
 		);
+		self::row(
+			__( 'Auto-block', 'bytecraftdz-cash-on-delivery' ),
+			esc_html__( 'Block a phone after', 'bytecraftdz-cash-on-delivery' ) . ' ' . self::number( 'security', 'auto_block_after', $sec['auto_block_after'], 'min="0" max="20"' ) . ' ' . esc_html__( 'refused or cancelled orders', 'bytecraftdz-cash-on-delivery' ),
+			__( 'Counts orders with the Failed or Cancelled status. The phone is added to the blocked phones below. 0 = off.', 'bytecraftdz-cash-on-delivery' )
+		);
+		$dup_select = self::select(
+			'security',
+			'duplicate_action',
+			$sec['duplicate_action'],
+			array(
+				'flag'  => __( 'Create the order and flag it as a possible duplicate', 'bytecraftdz-cash-on-delivery' ),
+				'block' => __( 'Refuse the new order', 'bytecraftdz-cash-on-delivery' ),
+			)
+		);
+		self::row(
+			__( 'Duplicate orders', 'bytecraftdz-cash-on-delivery' ),
+			esc_html__( 'Same phone and same product within', 'bytecraftdz-cash-on-delivery' ) . ' ' . self::number( 'security', 'duplicate_hours', $sec['duplicate_hours'], 'min="0"' ) . ' ' . esc_html__( 'hours', 'bytecraftdz-cash-on-delivery' ) . '<br>' . $dup_select,
+			__( '0 = off. Refused or cancelled orders are ignored.', 'bytecraftdz-cash-on-delivery' )
+		);
 		self::row( __( 'Blocked phones', 'bytecraftdz-cash-on-delivery' ), self::textarea( 'security', 'blocked_phones', $sec['blocked_phones'], 5, 'large-text code' ), __( 'One per line.', 'bytecraftdz-cash-on-delivery' ) );
 		self::row( __( 'Blocked IPs', 'bytecraftdz-cash-on-delivery' ), self::textarea( 'security', 'blocked_ips', $sec['blocked_ips'], 5, 'large-text code' ), __( 'One per line. Careful: Algerian mobile operators share IPs between many customers.', 'bytecraftdz-cash-on-delivery' ) );
 		echo '</table>';
 	}
 
+	/** Settings that are never exported (API credentials). */
+	const SECRET_KEYS = array(
+		'courier' => array( 'api_id', 'api_token', 'api_key' ),
+		'sheets'  => array( 'secret' ),
+	);
+
 	private static function tab_tools( $s ) {
+		foreach ( self::SECRET_KEYS as $section => $keys ) {
+			foreach ( $keys as $key ) {
+				$s[ $section ][ $key ] = '';
+			}
+		}
 		$export = wp_json_encode(
 			array(
 				'plugin'   => 'bytecraftdz-cod',
@@ -844,10 +976,31 @@ class DZCOD_Admin {
 				'description' => __( 'Disable the cash on delivery form for this product', 'bytecraftdz-cash-on-delivery' ),
 			)
 		);
+		woocommerce_wp_textarea_input(
+			array(
+				'id'          => '_dzcod_offers',
+				'label'       => __( 'Quantity offers', 'bytecraftdz-cash-on-delivery' ),
+				'placeholder' => "1 | 2500\n2 | 4500 | Best seller\n3 | 6000",
+				'description' => __( 'One offer per line: quantity | total price | label (optional). Example: 2 | 4500 | Best seller. Leave empty to show the normal quantity selector.', 'bytecraftdz-cash-on-delivery' ),
+				'desc_tip'    => false,
+				'rows'        => 4,
+				'style'       => 'height:90px',
+			)
+		);
 		echo '</div>';
 	}
 
 	public static function save_product_option( $product ) {
-		$product->update_meta_data( '_dzcod_disable', isset( $_POST['_dzcod_disable'] ) ? 'yes' : 'no' ); // phpcs:ignore WordPress.Security.NonceVerification -- WooCommerce verifies.
+		// phpcs:disable WordPress.Security.NonceVerification -- WooCommerce verifies the product form nonce.
+		$product->update_meta_data( '_dzcod_disable', isset( $_POST['_dzcod_disable'] ) ? 'yes' : 'no' );
+		if ( isset( $_POST['_dzcod_offers'] ) ) {
+			$offers = DZCOD_Settings::parse_offers( sanitize_textarea_field( wp_unslash( $_POST['_dzcod_offers'] ) ) );
+			$lines  = array();
+			foreach ( $offers as $offer ) {
+				$lines[] = $offer['qty'] . ' | ' . wc_format_decimal( $offer['price'] ) . ( '' !== $offer['label'] ? ' | ' . $offer['label'] : '' );
+			}
+			$product->update_meta_data( '_dzcod_offers', implode( "\n", $lines ) );
+		}
+		// phpcs:enable
 	}
 }

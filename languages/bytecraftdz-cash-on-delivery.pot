@@ -1,0 +1,1563 @@
+# Copyright (C) ByteCraftDZ
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ByteCraftDZ Cash on Delivery for WooCommerce\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: bytecraftdz-cash-on-delivery\n"
+
+#: bytecraftdz-cash-on-delivery.php:42
+msgid "ByteCraftDZ Cash on Delivery for WooCommerce requires WooCommerce to be installed and active."
+msgstr ""
+
+#: bytecraftdz-cash-on-delivery.php:94
+msgid "Settings"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:23
+msgid "General"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:24
+msgid "Form fields"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:25
+msgid "Texts"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:26 includes/class-dzcod-sheets.php:84
+msgid "Shipping"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:27
+msgid "Communes"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:28
+msgid "Style"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:29
+msgid "Anti-spam"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:30 includes/class-dzcod-leads.php:43 includes/class-dzcod-leads.php:234
+msgid "Abandoned orders"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:31
+msgid "Courier API"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:32 includes/class-dzcod-sheets.php:256
+msgid "Google Sheets"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:33
+msgid "Import / Export"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:76 includes/class-dzcod-admin.php:376
+msgid "ByteCraftDZ Cash on Delivery for WooCommerce"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:77 includes/class-dzcod-order.php:419
+msgid "ByteCraftDZ COD"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:390
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:422
+msgid "Made by ByteCraftDZ"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:423
+msgid "A question, an idea or a problem? Write to us, we answer on Facebook."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:427
+msgid "Like our Facebook page"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:428
+msgid "Contact us"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:429
+msgid "YouTube tutorials"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:431
+msgid "Our website"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:437
+msgid "Do you also run a shop? Try Hanuti"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:438
+msgid "Our point of sale software for Algerian shops: till, stock, customer credit, suppliers and reports. Arabic and French, works without internet on Windows."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:440
+msgid "Free 30-day trial"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:449
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:450
+msgid "Settings imported."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:451
+msgid "Settings reset to defaults."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:452
+msgid "Invalid import data."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:543
+msgid "Enable form"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:543
+msgid "Show the COD form on product pages"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:545
+msgid "Placement"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:551
+msgid "Product summary - before the add to cart button"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:552
+msgid "Product summary - after the add to cart button"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:553
+msgid "Below the product summary (full width)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:554
+msgid "Before the add to cart form (some page builders)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:555
+msgid "Shortcode only"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:558
+msgid "You can always place the form manually with the shortcode <code>[dzcod_form]</code> or <code>[dzcod_form product_id=\"123\"]</code> (Elementor, landing pages...)."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:560
+msgid "Add to cart button"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:560
+msgid "Hide the WooCommerce add to cart button / cart form"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:561
+msgid "Form title"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:561
+msgid "Leave empty to hide."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:562 includes/class-dzcod-admin.php:568 includes/class-dzcod-admin.php:878
+msgid "Button text"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:563 includes/class-dzcod-sheets.php:83
+msgid "Quantity"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:563
+msgid "Show the quantity selector"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:564
+msgid "Order summary"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:564
+msgid "Show product price, shipping and total under the product form"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:564
+msgid "The cart page always shows its totals."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:566
+msgid "Cart (several products)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:567
+msgid "Enable the cart: \"Add to cart\" button in the form + COD form on the cart page"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:569
+msgid "Cart page button"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:570
+msgid "After adding"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:570
+msgid "Stay on the product (show a message)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:570
+msgid "Go to the cart page"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:571
+msgid "The cart page shows the cart items with the same fields, shipping and anti-spam as the product form, and creates one order for all items. The WooCommerce checkout page redirects to it. Shortcode: <code>[dzcod_cart]</code>."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:574
+msgid "Variations display"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:575
+msgid "Buttons"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:575
+msgid "Dropdowns"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:576
+msgid "Show variation images inside the buttons (when the variation has an image)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:577
+msgid "Swap the main product image when a variation is selected"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:580
+msgid "Wilaya list"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:586
+msgid "69 wilayas (law n° 26-06 of 2026)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:587
+msgid "58 wilayas (previous division)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:590
+msgid "The 11 new wilayas (59 Aflou to 69 El Abiodh Sidi Cheikh) are fully operational from 1 January 2027. Use 58 if your delivery company does not support them yet. Set their shipping prices in the Shipping tab."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:593
+msgid "Wilaya names"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:595
+msgid "Prefix with the wilaya number (16 - Alger)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:597
+msgid "Phone validation"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:597
+msgid "Only accept Algerian mobile numbers (05/06/07 + 8 digits, +213 accepted)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:599
+msgid "New order status"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:600
+msgid "Processing"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:600
+msgid "On hold"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:600
+msgid "Pending payment"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:601
+msgid "Processing / On hold reduce stock and send the \"new order\" email."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:604
+msgid "After submit"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:610
+msgid "Go to the WooCommerce thank you page"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:611
+msgid "Show the success message in the form"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:612
+msgid "Redirect to a custom URL"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:615
+msgid "For the custom URL, <code>?order=ID</code> is appended."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:617
+msgid "Sticky button"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:617
+msgid "Show a sticky \"order\" button at the bottom of the screen when the form is not visible (mobile)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:619
+msgid "Tracking pixels"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:620
+msgid "Send a Facebook Pixel \"Purchase\" event (if the pixel is installed)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:621
+msgid "Send a TikTok Pixel \"CompletePayment\" event (if the pixel is installed)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:624
+msgid "Tip: you can disable the form for a single product in Product data > General."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:629
+msgid "Full name"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:630 includes/class-dzcod-leads.php:241 includes/class-dzcod-sheets.php:75
+msgid "Phone"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:631
+msgid "Second phone"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:632
+msgid "Email"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:633 includes/class-dzcod-admin.php:840 includes/class-dzcod-sheets.php:77
+msgid "Wilaya"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:634 includes/class-dzcod-sheets.php:78
+msgid "Commune"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:635 includes/class-dzcod-sheets.php:79
+msgid "Address"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:636
+msgid "Delivery type (home / stop desk)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:637
+msgid "Order note"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:640
+msgid "Drag rows to reorder. Two consecutive \"half\" fields share a line."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:645
+msgid "Field"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:646
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:647
+msgid "Required"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:648
+msgid "Label"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:649
+msgid "Placeholder"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:650
+msgid "Width"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:662
+msgid "+ Add custom field"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:681
+msgid "Text"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:682
+msgid "Textarea"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:683
+msgid "Number"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:684
+msgid "Dropdown"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:685
+msgid "Radio buttons"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:692
+msgid "One option per line"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:725
+msgid "Full"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:726
+msgid "Half"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:731
+msgid "Remove"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:740
+msgid "Summary title"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:741
+msgid "Product price label"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:742
+msgid "Shipping label"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:743
+msgid "Total label"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:744
+msgid "Quantity label"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:745
+msgid "Free shipping text"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:746
+msgid "\"Select wilaya\" (shipping placeholder)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:747
+msgid "\"Select commune\""
+msgstr ""
+
+#: includes/class-dzcod-admin.php:748
+msgid "\"Choose\" (variations)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:749
+msgid "Delivery unavailable"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:750
+msgid "Out of stock"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:751
+msgid "Success message"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:752
+msgid "Error: required field"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:753
+msgid "Error: invalid phone"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:754
+msgid "Error: invalid email"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:755
+msgid "Error: variation not selected"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:756
+msgid "Error: fix the fields"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:757
+msgid "Error: generic"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:758
+msgid "Error: blocked customer"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:759
+msgid "Error: too many orders"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:760
+msgid "Error: duplicate order"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:761
+msgid "Quantity offers: title"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:762
+#, php-format
+msgid "Quantity offers: quantity (%d = number)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:763
+msgid "Quantity offers: \"save\" label"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:764
+msgid "Abandoned orders: consent notice under the form"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:765
+msgid "Cart: product added"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:766
+msgid "Cart: \"view cart\" link"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:767
+msgid "Cart: items title"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:768
+msgid "Cart: form title"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:769
+msgid "Cart: subtotal"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:770
+msgid "Cart: remove"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:771
+msgid "Cart: empty"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:772
+msgid "Cart: continue shopping"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:777
+msgid "Basic HTML allowed."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:789
+msgid "Delivery types"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:790
+msgid "Home delivery"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:791
+msgid "Stop desk (office pickup)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:793
+msgid "Selected by default"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:793 includes/class-dzcod-admin.php:825 includes/class-dzcod-admin.php:840
+msgid "Home"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:793 includes/class-dzcod-admin.php:840
+msgid "Stop desk"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:797
+msgid "Wilayas you deliver to"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:797 includes/class-dzcod-sheets.php:278
+msgid "All"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:810 includes/class-dzcod-admin.php:812
+msgid "Delivery prices"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:813
+msgid "Enable delivery prices (shown to the customer and added to the order)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:814
+msgid "Off: no price is shown and the order has no shipping line; you tell the price on the confirmation call."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:822
+msgid "Default company"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:822
+msgid "Let the customer choose the company in the form"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:823
+msgid "Price in delivery options"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:823
+msgid "Show the price next to \"Home\" / \"Stop desk\""
+msgstr ""
+
+#: includes/class-dzcod-admin.php:824
+msgid "Free shipping from"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:824
+msgid "0 = disabled."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:825
+msgid "Default prices"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:825
+msgid "Desk"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:825
+msgid "Pre-fill new companies."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:833
+msgid "+ Add a delivery company"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:834 includes/class-dzcod-leads.php:241 includes/class-dzcod-sheets.php:74
+msgid "Name"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:836
+msgid "Delete this company"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:838
+msgid "Paste a price table (one line per wilaya: number,home,desk; \"-\" = not offered). It replaces the lines it contains."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:839
+msgid "Commune exceptions"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:839
+msgid "Communes whose price differs from their wilaya, one per line: wilaya,commune,home,desk (\"-\" = not offered). The commune must be written like in the Communes tab (or like customers type it)."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:862
+msgid "One commune per line, in the format: wilaya_number,commune name. Comma, semicolon or tab separators are accepted, so you can paste from Excel."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:863
+msgid "When a wilaya has no communes here, the customer types the commune in a text field."
+msgstr ""
+
+#. translators:1: communes, 2: wilayas
+#: includes/class-dzcod-admin.php:866
+#, php-format
+msgid "%1$d communes in %2$d wilayas."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:874
+msgid "Default stylesheet"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:874
+#, php-format
+msgid "Load the plugin stylesheet (uncheck to style the form 100% yourself)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:875
+msgid "Direction"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:875
+msgid "Right to left (Arabic)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:875
+msgid "Left to right (French)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:875
+msgid "Same as the site"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:876
+msgid "Main color"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:877
+msgid "Button background"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:877
+msgid "Empty = main color."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:879
+msgid "Form background"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:880
+msgid "Text color"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:881
+msgid "Input background"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:882
+msgid "Input border"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:883
+msgid "Border radius"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:884
+msgid "Font size"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:885
+msgid "Input height"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:887
+msgid "Form box"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:888
+msgid "Border"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:888
+msgid "Shadow"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:890
+msgid "Labels"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:890
+msgid "Above the fields"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:890
+msgid "Hidden (placeholders only)"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:891
+msgid "Button animation"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:891 includes/class-dzcod-courier.php:1071
+msgid "None"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:891
+msgid "Shake"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:891
+msgid "Pulse"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:891
+msgid "Bounce"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:893
+msgid "To add your own styles, use Appearance > Customize > Additional CSS (or the Site Editor). Main classes: <code>.dzcod-wrap</code>, <code>.dzcod-title</code>, <code>.dzcod-field</code>, <code>.dzcod-input</code>, <code>.dzcod-swatch</code>, <code>.dzcod-delivery-option</code>, <code>.dzcod-submit</code>, <code>.dzcod-qty</code>, <code>.dzcod-summary</code>, <code>.dzcod-sticky</code>. You can also override the template by copying <code>templates/form.php</code> to <code>yourtheme/bytecraftdz-cod/form.php</code>."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:899
+msgid "Honeypot"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:899
+msgid "Add a hidden field that blocks bots"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:900
+msgid "Minimum fill time"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:900
+msgid "seconds"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:900
+msgid "Reject orders submitted faster than this (bots). 0 = off."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:901
+msgid "Security nonce"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:901
+msgid "Verify the WordPress nonce"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:901
+msgid "Leave off if you use page caching (LiteSpeed, WP Rocket...), cached nonces expire and would block real orders."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:903
+msgid "Orders per phone"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:904
+msgid "orders every"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:904 includes/class-dzcod-admin.php:923
+msgid "hours"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:905
+msgid "0 = unlimited."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:908
+msgid "Auto-block"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:909
+msgid "Block a phone after"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:909
+msgid "refused or cancelled orders"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:910
+msgid "Counts orders with the Failed or Cancelled status. The phone is added to the blocked phones below. 0 = off."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:917
+msgid "Create the order and flag it as a possible duplicate"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:918
+msgid "Refuse the new order"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:922
+msgid "Duplicate orders"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:923
+msgid "Same phone and same product within"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:924
+msgid "0 = off. Refused or cancelled orders are ignored."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:926
+msgid "Blocked phones"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:926
+msgid "One per line."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:927
+msgid "Blocked IPs"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:927
+msgid "One per line. Careful: Algerian mobile operators share IPs between many customers."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:953
+msgid "Export"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:954
+msgid "Copy this JSON to back up your settings or move them to another store."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:957
+msgid "Import"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:959
+msgid "Import settings"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:961
+msgid "Reset"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:962
+msgid "Reset all settings to defaults? Communes are kept."
+msgstr ""
+
+#: includes/class-dzcod-admin.php:962
+msgid "Reset to defaults"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:975
+msgid "ByteCraftDZ COD form"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:976
+msgid "Disable the cash on delivery form for this product"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:982
+msgid "Quantity offers"
+msgstr ""
+
+#: includes/class-dzcod-admin.php:984
+msgid "One offer per line: quantity | total price | label (optional). Example: 2 | 4500 | Best seller. Leave empty to show the normal quantity selector."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:218
+msgid "Choose a courier in ByteCraftDZ COD > Courier API."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:221
+msgid "This order already has a tracking number."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:225
+msgid "Couriers only accept the 58 wilaya codes. Wilayas 59-69 need the dzcod_courier_wilaya_code filter."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:228
+msgid "The order has no valid Algerian phone number."
+msgstr ""
+
+#. translators:1: courier name, 2: error message.
+#: includes/class-dzcod-courier.php:252
+#, php-format
+msgid "ByteCraftDZ COD: sending to %1$s failed: %2$s"
+msgstr ""
+
+#. translators:1: courier name, 2: tracking number.
+#: includes/class-dzcod-courier.php:268
+#, php-format
+msgid "ByteCraftDZ COD: sent to %1$s, tracking %2$s."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:333 includes/class-dzcod-courier.php:435 includes/class-dzcod-courier.php:581
+msgid "No stop-desk found in this wilaya."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:342 includes/class-dzcod-courier.php:384
+msgid "Courier error"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:346 includes/class-dzcod-courier.php:517
+msgid "No tracking number returned."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:388 includes/class-dzcod-courier.php:442 includes/class-dzcod-courier.php:513 includes/class-dzcod-courier.php:588 includes/class-dzcod-courier.php:593
+msgid "Parcel refused"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:483
+msgid "Commune not found at the courier. Check the commune spelling on the order."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:546 includes/class-dzcod-courier.php:638
+msgid "Enter the platform URL of your Ecotrack courier."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:613 includes/class-dzcod-courier.php:646
+msgid "Invalid credentials"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:643
+msgid "Choose a courier first."
+msgstr ""
+
+#. translators:%s: courier status.
+#: includes/class-dzcod-courier.php:833
+#, php-format
+msgid "ByteCraftDZ COD: delivered (courier status: %s)."
+msgstr ""
+
+#. translators:%s: courier status.
+#: includes/class-dzcod-courier.php:836
+#, php-format
+msgid "ByteCraftDZ COD: returned or refused (courier status: %s)."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:923
+msgid "Courier (ByteCraftDZ COD)"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:948
+msgid "Connect a courier"
+msgstr ""
+
+#. translators:%s: courier name.
+#: includes/class-dzcod-courier.php:952 includes/class-dzcod-courier.php:1032
+#, php-format
+msgid "Send to %s"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:957
+msgid "Tracking:"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:959
+msgid "Status:"
+msgstr ""
+
+#. translators:%s: time ago.
+#: includes/class-dzcod-courier.php:963
+#, php-format
+msgid "Checked %s ago"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:966
+msgid "Print the label"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:968
+msgid "Refresh status"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:969
+msgid "Remove the tracking number from this order? The parcel stays at the courier."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:969
+msgid "Remove tracking"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:977 includes/class-dzcod-leads.php:282 includes/class-dzcod-risk.php:335 includes/class-dzcod-sheets.php:138 includes/class-dzcod-sheets.php:203
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:982
+msgid "Connection works."
+msgstr ""
+
+#. translators:%d: number of parcels.
+#: includes/class-dzcod-courier.php:989
+#, php-format
+msgid "Status read for %d parcels."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:996 includes/class-dzcod-risk.php:339
+msgid "Order not found."
+msgstr ""
+
+#. translators:%s: tracking number.
+#: includes/class-dzcod-courier.php:1002
+#, php-format
+msgid "Sent. Tracking: %s"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1007
+msgid "Status updated."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1007
+msgid "The courier did not return a status for this parcel."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1013
+msgid "ByteCraftDZ COD: tracking number removed."
+msgstr ""
+
+#. translators:%d: number of orders.
+#: includes/class-dzcod-courier.php:1056
+#, php-format
+msgid "%d orders sent to the courier."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1069
+msgid "Send orders to your delivery company in one click, then the plugin reads the delivery status every hour. Delivered parcels complete the order. Returned parcels mark it as failed, which counts in the customer risk and the auto-block."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1071
+msgid "Courier"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1072
+msgid "API ID"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1072
+msgid "Yalidine and Guepex only."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1073
+msgid "API token"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1073
+msgid "Yalidine / Guepex: API token. ZR Express: Token. NOEST: API token. Maystro: token. Ecotrack: API token."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1074
+msgid "Key / user GUID"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1074
+msgid "ZR Express: Key. NOEST: user GUID."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1075
+msgid "Ecotrack platform URL"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1075
+msgid "Ecotrack only, for example https://anderson-ecommerce.ecotrack.dz or https://platform.dhd-dz.com"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1076
+msgid "Ship from wilaya"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1076
+msgid "Code of the wilaya where parcels are picked up (Yalidine and Guepex)."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1077
+msgid "Parcel weight"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1079
+msgid "Send automatically"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1086
+msgid "No, I send orders myself"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1087
+msgid "When the order becomes Processing"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1088
+msgid "When the order becomes On hold"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1089
+msgid "When the order becomes Completed"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1092
+msgid "Tip: create orders as On hold (General tab), confirm them by phone, then move them to Processing to send them."
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1094
+msgid "Delivery status"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1094
+msgid "Read the delivery status every hour and update the orders"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1095
+msgid "Delivered parcel"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1096
+msgid "Returned parcel"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1101
+msgid "Test the connection"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1102
+msgid "Read statuses now"
+msgstr ""
+
+#: includes/class-dzcod-courier.php:1103
+msgid "Save the settings before testing. To send several orders at once, select them in WooCommerce > Orders and choose \"Send to ...\" in Bulk actions."
+msgstr ""
+
+#: includes/class-dzcod-leads.php:188
+msgid "ByteCraftDZ COD abandoned orders"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:218
+msgid "Capture abandoned orders"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:218
+msgid "Save the phone number and details when a customer fills the form without submitting it"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:218
+msgid "Saved when a valid phone number is typed. Removed automatically when the customer places the order."
+msgstr ""
+
+#: includes/class-dzcod-leads.php:219
+msgid "Consent notice"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:219
+msgid "Show the consent notice under the form"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:219
+msgid "Edit the text in the Texts tab. Keep it on: customers must know their number is saved before they submit."
+msgstr ""
+
+#: includes/class-dzcod-leads.php:220
+msgid "Keep for"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:220
+msgid "days"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:220
+msgid "Older entries are deleted every day."
+msgstr ""
+
+#: includes/class-dzcod-leads.php:236
+msgid "No abandoned orders."
+msgstr ""
+
+#: includes/class-dzcod-leads.php:241 includes/class-dzcod-sheets.php:72
+msgid "Date"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:241
+msgid "Wilaya / commune"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:241
+msgid "Product"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:241
+msgid "Actions"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:263
+msgid "Cart"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:269
+msgid "Delete"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:275
+msgid "Delete all abandoned orders?"
+msgstr ""
+
+#: includes/class-dzcod-leads.php:275
+msgid "Delete all"
+msgstr ""
+
+#: includes/class-dzcod-order.php:324
+msgid "Cash on delivery"
+msgstr ""
+
+#: includes/class-dzcod-order.php:362
+msgid "Order placed from the ByteCraftDZ COD form."
+msgstr ""
+
+#. translators:%s: order number.
+#: includes/class-dzcod-order.php:367
+#, php-format
+msgid "ByteCraftDZ COD: possible duplicate of order #%s (same phone and product)."
+msgstr ""
+
+#: includes/class-dzcod-order.php:420
+msgid "Delivery:"
+msgstr ""
+
+#: includes/class-dzcod-order.php:422
+msgid "Company:"
+msgstr ""
+
+#: includes/class-dzcod-order.php:425
+msgid "Wilaya:"
+msgstr ""
+
+#: includes/class-dzcod-order.php:428
+msgid "Commune:"
+msgstr ""
+
+#: includes/class-dzcod-order.php:431
+msgid "Phone 2:"
+msgstr ""
+
+#: includes/class-dzcod-order.php:434
+msgid "Quantity offer (qty / price):"
+msgstr ""
+
+#: includes/class-dzcod-order.php:454 includes/class-dzcod-sheets.php:80
+msgid "Delivery"
+msgstr ""
+
+#: includes/class-dzcod-order.php:459
+msgid "Delivery company"
+msgstr ""
+
+#: includes/class-dzcod-order.php:465 includes/class-dzcod-sheets.php:76
+msgid "Phone 2"
+msgstr ""
+
+#. translators:1: phone number, 2: number of refused orders.
+#: includes/class-dzcod-risk.php:226
+#, php-format
+msgid "ByteCraftDZ COD: %1$s was blocked automatically after %2$d refused or cancelled orders."
+msgstr ""
+
+#: includes/class-dzcod-risk.php:243
+msgid "Customer risk (ByteCraftDZ COD)"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:253
+msgid "No phone number on this order."
+msgstr ""
+
+#: includes/class-dzcod-risk.php:261
+msgid "New customer"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:262
+msgid "Trusted customer"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:263
+msgid "Caution"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:264
+msgid "High risk"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:270
+msgid "Blocked"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:276
+msgid "Orders"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:277
+msgid "Delivered"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:278
+msgid "Refused / cancelled"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:279
+msgid "In progress"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:289
+msgid "Possible duplicate of"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:305
+msgid "Other orders"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:325
+msgid "Unblock this phone"
+msgstr ""
+
+#: includes/class-dzcod-risk.php:327
+msgid "Block this phone number? New orders from it will be refused."
+msgstr ""
+
+#: includes/class-dzcod-risk.php:327
+msgid "Block this phone"
+msgstr ""
+
+#. translators:%s: phone number.
+#: includes/class-dzcod-risk.php:348
+#, php-format
+msgid "ByteCraftDZ COD: %s was added to the blocked phones."
+msgstr ""
+
+#: includes/class-dzcod-risk.php:348
+#, php-format
+msgid "ByteCraftDZ COD: %s was removed from the blocked phones."
+msgstr ""
+
+#: includes/class-dzcod-risk.php:365
+msgid "The phone number was blocked."
+msgstr ""
+
+#: includes/class-dzcod-risk.php:365
+msgid "The phone number was unblocked."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:71
+msgid "Order"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:73
+msgid "Status"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:81
+msgid "Company"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:82
+msgid "Products"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:85
+msgid "Total"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:86
+msgid "Note"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:87
+msgid "Tracking"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:116
+msgid "Google Sheets sync is off."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:148
+msgid "No order to send yet."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:250
+msgid "Test sent: the last order was written to the sheet."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:252
+msgid "The sheet did not answer \"ok\". Check the web app URL and that access is set to \"Anyone\"."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:257
+msgid "Each new order is added as a row in your Google Sheet, and the row is updated when the order status changes. Your call-center team can work from the sheet."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:259
+msgid "Sync orders"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:259
+msgid "Send orders to Google Sheets"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:260
+msgid "Web app URL"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:260
+msgid "Starts with https://script.google.com/macros/s/"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:261
+msgid "Secret"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:261
+msgid "Any password you choose. The same value is written in the script below, so only your store can write to the sheet."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:262
+msgid "Status updates"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:262
+msgid "Update the row when the order status or tracking number changes"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:265
+msgid "Setup"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:266
+msgid "Create a Google Sheet, then open Extensions > Apps Script."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:267
+msgid "Replace the code with the script below and save."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:268
+msgid "Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the web app URL into the field above."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:269
+msgid "Save the settings, then click \"Send a test\"."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:274
+msgid "Send a test (last order)"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:276
+msgid "Export to CSV"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:277
+msgid "Download the orders placed with the form. The file opens in Excel and Google Sheets."
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:278
+msgid "Today"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:278
+msgid "Last 7 days"
+msgstr ""
+
+#: includes/class-dzcod-sheets.php:278
+msgid "Last 30 days"
+msgstr ""
+

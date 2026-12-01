@@ -59,6 +59,30 @@ $st = $settings['style'];
 			</div>
 		<?php endif; ?>
 
+		<?php if ( ! empty( $product_data['offers'] ) ) : ?>
+			<div class="dzcod-offers" role="radiogroup">
+				<?php if ( '' !== $t['txt_offers'] ) : ?>
+					<div class="dzcod-attr-label"><?php echo esc_html( $t['txt_offers'] ); ?></div>
+				<?php endif; ?>
+				<?php foreach ( $product_data['offers'] as $i => $offer ) : ?>
+					<label class="dzcod-delivery-option dzcod-offer<?php echo 0 === $i ? ' is-active' : ''; ?>" data-index="<?php echo esc_attr( $i ); ?>">
+						<input type="radio" name="offer" value="<?php echo esc_attr( $i ); ?>"<?php checked( 0, $i ); ?>>
+						<span class="dzcod-delivery-dot"></span>
+						<span class="dzcod-delivery-label">
+							<?php echo esc_html( str_replace( '%d', (string) $offer['qty'], $t['txt_offer_qty'] ) ); ?>
+							<?php if ( '' !== $offer['label'] ) : ?>
+								<span class="dzcod-offer-badge"><?php echo esc_html( $offer['label'] ); ?></span>
+							<?php endif; ?>
+						</span>
+						<span class="dzcod-offer-prices">
+							<span class="dzcod-delivery-price"><?php echo wp_kses_post( wc_price( $offer['price'] ) ); ?></span>
+							<span class="dzcod-offer-save"></span>
+						</span>
+					</label>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+
 		<div class="dzcod-fields">
 			<?php
 			foreach ( $settings['fields'] as $key => $field ) {
@@ -70,7 +94,9 @@ $st = $settings['style'];
 		<?php do_action( 'dzcod_before_submit', $product, $settings ); ?>
 
 		<div class="dzcod-actions">
-			<?php if ( $g['show_quantity'] ) : ?>
+			<?php if ( ! empty( $product_data['offers'] ) ) : ?>
+				<input type="hidden" name="quantity" value="<?php echo esc_attr( $product_data['offers'][0]['qty'] ); ?>">
+			<?php elseif ( $g['show_quantity'] ) : ?>
 				<div class="dzcod-qty" aria-label="<?php echo esc_attr( $t['txt_quantity'] ); ?>">
 					<button type="button" class="dzcod-qty-btn" data-step="1" aria-label="+">+</button>
 					<input type="number" name="quantity" class="dzcod-qty-input" value="1" min="1" step="1" inputmode="numeric">

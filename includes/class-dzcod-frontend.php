@@ -229,6 +229,7 @@ class DZCOD_Frontend {
 					'fbPixel'            => (int) $s['general']['fb_pixel'],
 					'tiktokPixel'        => (int) $s['general']['tiktok_pixel'],
 					'cartEnabled'        => (int) $s['general']['cart_enabled'],
+					'leads'              => (int) $s['leads']['enabled'],
 					'cartAfterAdd'       => $s['general']['cart_after_add'],
 					'cartUrl'            => wc_get_cart_url(),
 					'cartCountSelector'  => apply_filters( 'dzcod_cart_count_selector', '.cart-count, .cart-contents-count, .dzcod-cart-count' ),
@@ -271,6 +272,7 @@ class DZCOD_Frontend {
 			'name'  => $product->get_name(),
 			'price' => (float) wc_get_price_to_display( $product ),
 			'maxQty' => $product->managing_stock() && ! $product->backorders_allowed() ? (int) $product->get_stock_quantity() : 0,
+			'offers' => DZCOD_Settings::product_offers( $product ),
 		);
 
 		if ( $product->is_type( 'variable' ) ) {

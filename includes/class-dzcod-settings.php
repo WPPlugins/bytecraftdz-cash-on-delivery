@@ -22,6 +22,9 @@ class DZCOD_Settings {
 		'shipping' => array( 'enable_home', 'enable_desk', 'show_delivery_price', 'enable_prices', 'choose_company' ),
 		'style'    => array( 'load_default_css', 'form_border', 'form_shadow' ),
 		'security' => array( 'honeypot', 'verify_nonce' ),
+		'leads'    => array( 'enabled', 'show_consent' ),
+		'courier'  => array( 'sync_status' ),
+		'sheets'   => array( 'enabled', 'send_updates' ),
 	);
 
 	/** Keys that hold multi-line text. */
@@ -94,6 +97,11 @@ class DZCOD_Settings {
 				'msg_error'           => 'حدث خطأ، يرجى المحاولة مرة أخرى',
 				'msg_blocked'         => 'لا يمكن إتمام طلبك حالياً، يرجى الاتصال بنا',
 				'msg_limit'           => 'لقد تجاوزت عدد الطلبات المسموح به، يرجى المحاولة لاحقاً',
+				'msg_duplicate'       => 'لقد طلبت هذا المنتج مسبقاً، سنتصل بك قريباً لتأكيد طلبك',
+				'txt_offers'          => 'اختر العرض',
+				'txt_offer_qty'       => 'الكمية: %d',
+				'txt_save'            => 'وفّر',
+				'txt_consent'         => 'بإدخال رقم هاتفك، توافق على أن نتصل بك بخصوص هذا الطلب.',
 				'txt_added'           => 'تمت إضافة المنتج إلى السلة',
 				'txt_view_cart'       => 'عرض السلة وإتمام الطلب',
 				'txt_cart_items'      => 'منتجات السلة',
@@ -145,9 +153,36 @@ class DZCOD_Settings {
 				'verify_nonce'   => 0,
 				'min_seconds'    => 3,
 				'limit_orders'   => 3,
-				'limit_hours'    => 24,
-				'blocked_phones' => '',
+				'limit_hours'      => 24,
+				'auto_block_after' => 0,
+				'duplicate_hours'  => 24,
+				'duplicate_action' => 'flag',
+				'blocked_phones'   => '',
 				'blocked_ips'    => '',
+			),
+			'leads'    => array(
+				'enabled'      => 0,
+				'show_consent' => 1,
+				'keep_days'    => 30,
+			),
+			'courier'  => array(
+				'provider'         => '',
+				'api_id'           => '',
+				'api_token'        => '',
+				'api_key'          => '',
+				'ecotrack_url'     => '',
+				'from_wilaya'      => 16,
+				'weight'           => 1,
+				'auto_send'        => '',
+				'sync_status'      => 1,
+				'delivered_status' => 'completed',
+				'returned_status'  => 'failed',
+			),
+			'sheets'   => array(
+				'enabled'      => 0,
+				'webhook_url'  => '',
+				'secret'       => '',
+				'send_updates' => 1,
 			),
 		);
 	}
@@ -658,6 +693,48 @@ class DZCOD_Settings {
 
 	public static function is_valid_phone( $phone ) {
 		return (bool) preg_match( apply_filters( 'dzcod_phone_regex', '/^0[567]\d{8}$/' ), $phone );
+	}
+
+	/**
+	 * Parse quantity offers written as "quantity | total price | label", one per line.
+	 *
+	 * @param string $text Raw text.
+	 * @return array<int, array{qty:int, price:float, label:string}>
+	 */
+	public static function parse_offers( $text ) {
+		$offers = array();
+		foreach ( preg_split( '/\r\n|\r|\n/', (string) $text ) as $line ) {
+			$parts = array_map( 'trim', explode( '|', $line ) );
+			if ( count( $parts ) < 2 ) {
+				continue;
+			}
+			$qty   = absint( $parts[0] );
+			$price = (float) str_replace( array( ' ', ',' ), array( '', '.' ), $parts[1] );
+			if ( $qty < 1 || $price <= 0 ) {
+				continue;
+			}
+			$offers[] = array(
+				'qty'   => $qty,
+				'price' => $price,
+				'label' => isset( $parts[2] ) ? sanitize_text_field( $parts[2] ) : '',
+			);
+		}
+		return $offers;
+	}
+
+	/**
+	 * Quantity offers of a product (variations use their parent's offers).
+	 *
+	 * @param WC_Product $product Product or variation.
+	 * @return array<int, array{qty:int, price:float, label:string}>
+	 */
+	public static function product_offers( $product ) {
+		if ( ! $product instanceof WC_Product ) {
+			return array();
+		}
+		$parent = $product->get_parent_id() ? wc_get_product( $product->get_parent_id() ) : $product;
+		$offers = $parent ? self::parse_offers( $parent->get_meta( '_dzcod_offers' ) ) : array();
+		return (array) apply_filters( 'dzcod_product_offers', $offers, $product );
 	}
 
 	/** Custom field options (one per line) as an array. */

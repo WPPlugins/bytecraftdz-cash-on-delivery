@@ -136,6 +136,17 @@
 .dzcod-delivery-option.is-disabled { opacity: .5; cursor: not-allowed; }
 .dzcod-delivery-option.is-disabled .dzcod-delivery-price { color: var(--dzcod-muted); }
 
+/* Quantity offers ---------------------------------------------------- */
+.dzcod-offers { display: grid; gap: 8px; margin: 0 0 14px; }
+.dzcod-offer .dzcod-delivery-label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dzcod-offer-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; background: var(--dzcod-primary); color: #fff; font-size: .78em; font-weight: 600; }
+.dzcod-offer-prices { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+.dzcod-offer-save { font-size: .78em; color: var(--dzcod-muted); }
+.dzcod-offer-save:empty { display: none; }
+
+/* Consent notice ----------------------------------------------------- */
+.dzcod-consent { margin: 8px 0 0; font-size: .8em; color: var(--dzcod-muted); }
+
 /* Variations --------------------------------------------------------- */
 .dzcod-variations { margin: 0 0 14px; }
 .dzcod-attr { margin: 0 0 12px; }

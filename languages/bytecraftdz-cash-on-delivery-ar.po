@@ -1,0 +1,1170 @@
+# ByteCraftDZ Cash on Delivery for WooCommerce - ar
+msgid ""
+msgstr ""
+"Project-Id-Version: ByteCraftDZ Cash on Delivery for WooCommerce\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
+"X-Domain: bytecraftdz-cash-on-delivery\n"
+
+msgid "ByteCraftDZ Cash on Delivery for WooCommerce requires WooCommerce to be installed and active."
+msgstr "يتطلب ByteCraftDZ Cash on Delivery for WooCommerce تثبيت WooCommerce وتفعيله."
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Form fields"
+msgstr "حقول النموذج"
+
+msgid "Texts"
+msgstr "النصوص"
+
+msgid "Shipping"
+msgstr "الشحن"
+
+msgid "Communes"
+msgstr "البلديات"
+
+msgid "Style"
+msgstr "التصميم"
+
+msgid "Anti-spam"
+msgstr "مكافحة السبام"
+
+msgid "Abandoned orders"
+msgstr "الطلبات المتروكة"
+
+msgid "Courier API"
+msgstr "API شركة التوصيل"
+
+msgid "Google Sheets"
+msgstr "Google Sheets"
+
+msgid "Import / Export"
+msgstr "استيراد / تصدير"
+
+msgid "ByteCraftDZ Cash on Delivery for WooCommerce"
+msgstr "ByteCraftDZ Cash on Delivery for WooCommerce"
+
+msgid "ByteCraftDZ COD"
+msgstr "ByteCraftDZ COD"
+
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+msgid "Made by ByteCraftDZ"
+msgstr "من تطوير ByteCraftDZ"
+
+msgid "A question, an idea or a problem? Write to us, we answer on Facebook."
+msgstr "سؤال أو فكرة أو مشكلة؟ راسلنا، نرد عليك على Facebook."
+
+msgid "Like our Facebook page"
+msgstr "أعجب بصفحتنا على Facebook"
+
+msgid "Contact us"
+msgstr "اتصل بنا"
+
+msgid "YouTube tutorials"
+msgstr "شروحات YouTube"
+
+msgid "Our website"
+msgstr "موقعنا"
+
+msgid "Do you also run a shop? Try Hanuti"
+msgstr "لديك محل أيضاً؟ جرّب Hanuti"
+
+msgid "Our point of sale software for Algerian shops: till, stock, customer credit, suppliers and reports. Arabic and French, works without internet on Windows."
+msgstr "برنامج نقطة البيع الخاص بنا للمحلات في الجزائر: الصندوق، المخزون، ديون الزبائن، الموردون والتقارير. بالعربية والفرنسية، يعمل دون إنترنت على Windows."
+
+msgid "Free 30-day trial"
+msgstr "تجربة مجانية لمدة 30 يوماً"
+
+msgid "Settings saved."
+msgstr "تم حفظ الإعدادات."
+
+msgid "Settings imported."
+msgstr "تم استيراد الإعدادات."
+
+msgid "Settings reset to defaults."
+msgstr "تمت إعادة الإعدادات إلى القيم الافتراضية."
+
+msgid "Invalid import data."
+msgstr "بيانات الاستيراد غير صالحة."
+
+msgid "Enable form"
+msgstr "تفعيل النموذج"
+
+msgid "Show the COD form on product pages"
+msgstr "عرض نموذج COD في صفحات المنتجات"
+
+msgid "Placement"
+msgstr "الموضع"
+
+msgid "Product summary - before the add to cart button"
+msgstr "ملخص المنتج - قبل زر الإضافة إلى السلة"
+
+msgid "Product summary - after the add to cart button"
+msgstr "ملخص المنتج - بعد زر الإضافة إلى السلة"
+
+msgid "Below the product summary (full width)"
+msgstr "أسفل ملخص المنتج (بعرض كامل)"
+
+msgid "Before the add to cart form (some page builders)"
+msgstr "قبل نموذج الإضافة إلى السلة (بعض منشئي الصفحات)"
+
+msgid "Shortcode only"
+msgstr "الرمز المختصر فقط"
+
+msgid "You can always place the form manually with the shortcode <code>[dzcod_form]</code> or <code>[dzcod_form product_id=\"123\"]</code> (Elementor, landing pages...)."
+msgstr "يمكنك دائمًا وضع النموذج يدويًا بالرمز المختصر <code>[dzcod_form]</code> أو <code>[dzcod_form product_id=\"123\"]</code> (Elementor، صفحات الهبوط...)."
+
+msgid "Add to cart button"
+msgstr "زر الإضافة إلى السلة"
+
+msgid "Hide the WooCommerce add to cart button / cart form"
+msgstr "إخفاء زر الإضافة إلى السلة / نموذج السلة في WooCommerce"
+
+msgid "Form title"
+msgstr "عنوان النموذج"
+
+msgid "Leave empty to hide."
+msgstr "اتركه فارغًا للإخفاء."
+
+msgid "Button text"
+msgstr "نص الزر"
+
+msgid "Quantity"
+msgstr "الكمية"
+
+msgid "Show the quantity selector"
+msgstr "عرض محدد الكمية"
+
+msgid "Order summary"
+msgstr "ملخص الطلب"
+
+msgid "Show product price, shipping and total under the product form"
+msgstr "عرض سعر المنتج والشحن والإجمالي أسفل نموذج المنتج"
+
+msgid "The cart page always shows its totals."
+msgstr "تعرض صفحة السلة إجمالياتها دائمًا."
+
+msgid "Cart (several products)"
+msgstr "السلة (عدة منتجات)"
+
+msgid "Enable the cart: \"Add to cart\" button in the form + COD form on the cart page"
+msgstr "تفعيل السلة: زر «إضافة إلى السلة» في النموذج + نموذج COD في صفحة السلة"
+
+msgid "Cart page button"
+msgstr "زر صفحة السلة"
+
+msgid "After adding"
+msgstr "بعد الإضافة"
+
+msgid "Stay on the product (show a message)"
+msgstr "البقاء في المنتج (عرض رسالة)"
+
+msgid "Go to the cart page"
+msgstr "الانتقال إلى صفحة السلة"
+
+msgid "The cart page shows the cart items with the same fields, shipping and anti-spam as the product form, and creates one order for all items. The WooCommerce checkout page redirects to it. Shortcode: <code>[dzcod_cart]</code>."
+msgstr "تعرض صفحة السلة عناصر السلة بنفس الحقول والشحن ومكافحة السبام مثل نموذج المنتج، وتنشئ طلبًا واحدًا لكل العناصر. صفحة الدفع في WooCommerce تعيد التوجيه إليها. الرمز المختصر: <code>[dzcod_cart]</code>."
+
+msgid "Variations display"
+msgstr "عرض المتغيرات"
+
+msgid "Buttons"
+msgstr "أزرار"
+
+msgid "Dropdowns"
+msgstr "قوائم منسدلة"
+
+msgid "Show variation images inside the buttons (when the variation has an image)"
+msgstr "عرض صور المتغيرات داخل الأزرار (عندما يكون للمتغير صورة)"
+
+msgid "Swap the main product image when a variation is selected"
+msgstr "تبديل صورة المنتج الرئيسية عند اختيار متغير"
+
+msgid "Wilaya list"
+msgstr "قائمة الولايات"
+
+msgid "69 wilayas (law n° 26-06 of 2026)"
+msgstr "69 ولاية (القانون رقم 26-06 لسنة 2026)"
+
+msgid "58 wilayas (previous division)"
+msgstr "58 ولاية (التقسيم السابق)"
+
+msgid "The 11 new wilayas (59 Aflou to 69 El Abiodh Sidi Cheikh) are fully operational from 1 January 2027. Use 58 if your delivery company does not support them yet. Set their shipping prices in the Shipping tab."
+msgstr "الولايات الـ11 الجديدة (59 أفلو إلى 69 الأبيض سيدي الشيخ) تعمل بالكامل ابتداءً من 1 يناير 2027. استخدم 58 إذا كانت شركة التوصيل لا تدعمها بعد. حدد أسعار الشحن لها في تبويب الشحن."
+
+msgid "Wilaya names"
+msgstr "أسماء الولايات"
+
+msgid "Prefix with the wilaya number (16 - Alger)"
+msgstr "إضافة رقم الولاية قبل الاسم (16 - الجزائر)"
+
+msgid "Phone validation"
+msgstr "التحقق من رقم الهاتف"
+
+msgid "Only accept Algerian mobile numbers (05/06/07 + 8 digits, +213 accepted)"
+msgstr "قبول أرقام الهاتف المحمول الجزائرية فقط (05/06/07 + 8 أرقام، ويُقبل +213)"
+
+msgid "New order status"
+msgstr "حالة الطلب الجديد"
+
+msgid "Processing"
+msgstr "قيد التنفيذ"
+
+msgid "On hold"
+msgstr "قيد الانتظار"
+
+msgid "Pending payment"
+msgstr "بانتظار الدفع"
+
+msgid "Processing / On hold reduce stock and send the \"new order\" email."
+msgstr "«قيد التنفيذ» / «قيد الانتظار» تُنقص المخزون وترسل بريد «طلب جديد»."
+
+msgid "After submit"
+msgstr "بعد الإرسال"
+
+msgid "Go to the WooCommerce thank you page"
+msgstr "الانتقال إلى صفحة الشكر في WooCommerce"
+
+msgid "Show the success message in the form"
+msgstr "عرض رسالة النجاح في النموذج"
+
+msgid "Redirect to a custom URL"
+msgstr "إعادة التوجيه إلى رابط مخصص"
+
+msgid "For the custom URL, <code>?order=ID</code> is appended."
+msgstr "للرابط المخصص، تتم إضافة <code>?order=ID</code>."
+
+msgid "Sticky button"
+msgstr "زر ثابت"
+
+msgid "Show a sticky \"order\" button at the bottom of the screen when the form is not visible (mobile)"
+msgstr "عرض زر «اطلب» ثابت أسفل الشاشة عندما لا يكون النموذج ظاهرًا (الجوال)"
+
+msgid "Tracking pixels"
+msgstr "بكسلات التتبع"
+
+msgid "Send a Facebook Pixel \"Purchase\" event (if the pixel is installed)"
+msgstr "إرسال حدث «Purchase» عبر Facebook Pixel (إذا كان البكسل مثبتًا)"
+
+msgid "Send a TikTok Pixel \"CompletePayment\" event (if the pixel is installed)"
+msgstr "إرسال حدث «CompletePayment» عبر TikTok Pixel (إذا كان البكسل مثبتًا)"
+
+msgid "Tip: you can disable the form for a single product in Product data > General."
+msgstr "نصيحة: يمكنك تعطيل النموذج لمنتج واحد من بيانات المنتج > عام."
+
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "Second phone"
+msgstr "الهاتف الثاني"
+
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+msgid "Wilaya"
+msgstr "الولاية"
+
+msgid "Commune"
+msgstr "البلدية"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Delivery type (home / stop desk)"
+msgstr "نوع التوصيل (المنزل / المكتب)"
+
+msgid "Order note"
+msgstr "ملاحظة الطلب"
+
+msgid "Drag rows to reorder. Two consecutive \"half\" fields share a line."
+msgstr "اسحب الصفوف لإعادة ترتيبها. يتشارك حقلان متتاليان بعرض «نصف» سطرًا واحدًا."
+
+msgid "Field"
+msgstr "الحقل"
+
+msgid "Enabled"
+msgstr "مفعّل"
+
+msgid "Required"
+msgstr "مطلوب"
+
+msgid "Label"
+msgstr "التسمية"
+
+msgid "Placeholder"
+msgstr "النص التوضيحي"
+
+msgid "Width"
+msgstr "العرض"
+
+msgid "+ Add custom field"
+msgstr "+ إضافة حقل مخصص"
+
+msgid "Text"
+msgstr "نص"
+
+msgid "Textarea"
+msgstr "مربع نص"
+
+msgid "Number"
+msgstr "رقم"
+
+msgid "Dropdown"
+msgstr "قائمة منسدلة"
+
+msgid "Radio buttons"
+msgstr "أزرار اختيار"
+
+msgid "One option per line"
+msgstr "خيار واحد في كل سطر"
+
+msgid "Full"
+msgstr "كامل"
+
+msgid "Half"
+msgstr "نصف"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Summary title"
+msgstr "عنوان الملخص"
+
+msgid "Product price label"
+msgstr "تسمية سعر المنتج"
+
+msgid "Shipping label"
+msgstr "تسمية الشحن"
+
+msgid "Total label"
+msgstr "تسمية الإجمالي"
+
+msgid "Quantity label"
+msgstr "تسمية الكمية"
+
+msgid "Free shipping text"
+msgstr "نص الشحن المجاني"
+
+msgid "\"Select wilaya\" (shipping placeholder)"
+msgstr "«اختر الولاية» (نص توضيحي للشحن)"
+
+msgid "\"Select commune\""
+msgstr "«اختر البلدية»"
+
+msgid "\"Choose\" (variations)"
+msgstr "«اختر» (المتغيرات)"
+
+msgid "Delivery unavailable"
+msgstr "التوصيل غير متوفر"
+
+msgid "Out of stock"
+msgstr "غير متوفر في المخزون"
+
+msgid "Success message"
+msgstr "رسالة النجاح"
+
+msgid "Error: required field"
+msgstr "خطأ: حقل مطلوب"
+
+msgid "Error: invalid phone"
+msgstr "خطأ: رقم هاتف غير صالح"
+
+msgid "Error: invalid email"
+msgstr "خطأ: بريد إلكتروني غير صالح"
+
+msgid "Error: variation not selected"
+msgstr "خطأ: لم يتم اختيار المتغير"
+
+msgid "Error: fix the fields"
+msgstr "خطأ: صحّح الحقول"
+
+msgid "Error: generic"
+msgstr "خطأ: عام"
+
+msgid "Error: blocked customer"
+msgstr "خطأ: عميل محظور"
+
+msgid "Error: too many orders"
+msgstr "خطأ: طلبات كثيرة جدًا"
+
+msgid "Error: duplicate order"
+msgstr "خطأ: طلب مكرر"
+
+msgid "Quantity offers: title"
+msgstr "عروض الكمية: العنوان"
+
+#, php-format
+msgid "Quantity offers: quantity (%d = number)"
+msgstr "عروض الكمية: الكمية (%d = العدد)"
+
+msgid "Quantity offers: \"save\" label"
+msgstr "عروض الكمية: تسمية «وفّر»"
+
+msgid "Abandoned orders: consent notice under the form"
+msgstr "الطلبات المتروكة: إشعار الموافقة أسفل النموذج"
+
+msgid "Cart: product added"
+msgstr "السلة: تمت إضافة المنتج"
+
+msgid "Cart: \"view cart\" link"
+msgstr "السلة: رابط «عرض السلة»"
+
+msgid "Cart: items title"
+msgstr "السلة: عنوان العناصر"
+
+msgid "Cart: form title"
+msgstr "السلة: عنوان النموذج"
+
+msgid "Cart: subtotal"
+msgstr "السلة: المجموع الفرعي"
+
+msgid "Cart: remove"
+msgstr "السلة: إزالة"
+
+msgid "Cart: empty"
+msgstr "السلة: فارغة"
+
+msgid "Cart: continue shopping"
+msgstr "السلة: متابعة التسوق"
+
+msgid "Basic HTML allowed."
+msgstr "يُسمح بـ HTML الأساسي."
+
+msgid "Delivery types"
+msgstr "أنواع التوصيل"
+
+msgid "Home delivery"
+msgstr "التوصيل للمنزل"
+
+msgid "Stop desk (office pickup)"
+msgstr "التوصيل للمكتب (Stop Desk)"
+
+msgid "Selected by default"
+msgstr "محدد افتراضيًا"
+
+msgid "Home"
+msgstr "المنزل"
+
+msgid "Stop desk"
+msgstr "المكتب"
+
+msgid "Wilayas you deliver to"
+msgstr "الولايات التي توصل إليها"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Delivery prices"
+msgstr "أسعار التوصيل"
+
+msgid "Enable delivery prices (shown to the customer and added to the order)"
+msgstr "تفعيل أسعار التوصيل (تُعرض للعميل وتُضاف إلى الطلب)"
+
+msgid "Off: no price is shown and the order has no shipping line; you tell the price on the confirmation call."
+msgstr "معطّل: لا يُعرض أي سعر ولا يحتوي الطلب على سطر شحن؛ تُخبر العميل بالسعر في مكالمة التأكيد."
+
+msgid "Default company"
+msgstr "الشركة الافتراضية"
+
+msgid "Let the customer choose the company in the form"
+msgstr "السماح للعميل باختيار الشركة في النموذج"
+
+msgid "Price in delivery options"
+msgstr "السعر في خيارات التوصيل"
+
+msgid "Show the price next to \"Home\" / \"Stop desk\""
+msgstr "عرض السعر بجانب «المنزل» / «المكتب»"
+
+msgid "Free shipping from"
+msgstr "شحن مجاني ابتداءً من"
+
+msgid "0 = disabled."
+msgstr "0 = معطّل."
+
+msgid "Default prices"
+msgstr "الأسعار الافتراضية"
+
+msgid "Desk"
+msgstr "المكتب"
+
+msgid "Pre-fill new companies."
+msgstr "ملء الشركات الجديدة مسبقًا."
+
+msgid "+ Add a delivery company"
+msgstr "+ إضافة شركة توصيل"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Delete this company"
+msgstr "حذف هذه الشركة"
+
+msgid "Paste a price table (one line per wilaya: number,home,desk; \"-\" = not offered). It replaces the lines it contains."
+msgstr "الصق جدول أسعار (سطر لكل ولاية: الرقم,المنزل,المكتب؛ «-» = غير متوفر). يستبدل الأسطر التي يحتويها."
+
+msgid "Commune exceptions"
+msgstr "استثناءات البلديات"
+
+msgid "Communes whose price differs from their wilaya, one per line: wilaya,commune,home,desk (\"-\" = not offered). The commune must be written like in the Communes tab (or like customers type it)."
+msgstr "البلديات التي يختلف سعرها عن ولايتها، واحدة في كل سطر: الولاية,البلدية,المنزل,المكتب («-» = غير متوفر). يجب كتابة البلدية كما في تبويب البلديات (أو كما يكتبها العملاء)."
+
+msgid "One commune per line, in the format: wilaya_number,commune name. Comma, semicolon or tab separators are accepted, so you can paste from Excel."
+msgstr "بلدية واحدة في كل سطر، بالصيغة: رقم_الولاية,اسم البلدية. تُقبل الفاصلة أو الفاصلة المنقوطة أو Tab كفواصل، لذا يمكنك اللصق من Excel."
+
+msgid "When a wilaya has no communes here, the customer types the commune in a text field."
+msgstr "عندما لا تحتوي الولاية على بلديات هنا، يكتب العميل البلدية في حقل نصي."
+
+#, php-format
+msgid "%1$d communes in %2$d wilayas."
+msgstr "%1$d بلدية في %2$d ولاية."
+
+msgid "Default stylesheet"
+msgstr "ملف التنسيق الافتراضي"
+
+#, php-format
+msgid "Load the plugin stylesheet (uncheck to style the form 100% yourself)"
+msgstr "تحميل ملف تنسيق الإضافة (ألغِ التحديد لتنسيق النموذج بنفسك 100%)"
+
+msgid "Direction"
+msgstr "الاتجاه"
+
+msgid "Right to left (Arabic)"
+msgstr "من اليمين إلى اليسار (العربية)"
+
+msgid "Left to right (French)"
+msgstr "من اليسار إلى اليمين (الفرنسية)"
+
+msgid "Same as the site"
+msgstr "مثل الموقع"
+
+msgid "Main color"
+msgstr "اللون الرئيسي"
+
+msgid "Button background"
+msgstr "خلفية الزر"
+
+msgid "Empty = main color."
+msgstr "فارغ = اللون الرئيسي."
+
+msgid "Form background"
+msgstr "خلفية النموذج"
+
+msgid "Text color"
+msgstr "لون النص"
+
+msgid "Input background"
+msgstr "خلفية الحقول"
+
+msgid "Input border"
+msgstr "حدود الحقول"
+
+msgid "Border radius"
+msgstr "استدارة الحواف"
+
+msgid "Font size"
+msgstr "حجم الخط"
+
+msgid "Input height"
+msgstr "ارتفاع الحقول"
+
+msgid "Form box"
+msgstr "إطار النموذج"
+
+msgid "Border"
+msgstr "الحدود"
+
+msgid "Shadow"
+msgstr "الظل"
+
+msgid "Labels"
+msgstr "التسميات"
+
+msgid "Above the fields"
+msgstr "فوق الحقول"
+
+msgid "Hidden (placeholders only)"
+msgstr "مخفية (النصوص التوضيحية فقط)"
+
+msgid "Button animation"
+msgstr "حركة الزر"
+
+msgid "None"
+msgstr "بدون"
+
+msgid "Shake"
+msgstr "اهتزاز"
+
+msgid "Pulse"
+msgstr "نبض"
+
+msgid "Bounce"
+msgstr "ارتداد"
+
+msgid "To add your own styles, use Appearance > Customize > Additional CSS (or the Site Editor). Main classes: <code>.dzcod-wrap</code>, <code>.dzcod-title</code>, <code>.dzcod-field</code>, <code>.dzcod-input</code>, <code>.dzcod-swatch</code>, <code>.dzcod-delivery-option</code>, <code>.dzcod-submit</code>, <code>.dzcod-qty</code>, <code>.dzcod-summary</code>, <code>.dzcod-sticky</code>. You can also override the template by copying <code>templates/form.php</code> to <code>yourtheme/bytecraftdz-cod/form.php</code>."
+msgstr "لإضافة تنسيقاتك الخاصة، استخدم المظهر > تخصيص > CSS إضافي (أو محرر الموقع). الفئات الرئيسية: <code>.dzcod-wrap</code>، <code>.dzcod-title</code>، <code>.dzcod-field</code>، <code>.dzcod-input</code>، <code>.dzcod-swatch</code>، <code>.dzcod-delivery-option</code>، <code>.dzcod-submit</code>، <code>.dzcod-qty</code>، <code>.dzcod-summary</code>، <code>.dzcod-sticky</code>. يمكنك أيضًا تجاوز القالب بنسخ <code>templates/form.php</code> إلى <code>yourtheme/bytecraftdz-cod/form.php</code>."
+
+msgid "Honeypot"
+msgstr "المصيدة (Honeypot)"
+
+msgid "Add a hidden field that blocks bots"
+msgstr "إضافة حقل مخفي يحظر الروبوتات"
+
+msgid "Minimum fill time"
+msgstr "أقل مدة للتعبئة"
+
+msgid "seconds"
+msgstr "ثوانٍ"
+
+msgid "Reject orders submitted faster than this (bots). 0 = off."
+msgstr "رفض الطلبات المرسلة أسرع من هذه المدة (الروبوتات). 0 = معطّل."
+
+msgid "Security nonce"
+msgstr "رمز الأمان (nonce)"
+
+msgid "Verify the WordPress nonce"
+msgstr "التحقق من nonce في WordPress"
+
+msgid "Leave off if you use page caching (LiteSpeed, WP Rocket...), cached nonces expire and would block real orders."
+msgstr "اتركه معطّلًا إذا كنت تستخدم التخزين المؤقت للصفحات (LiteSpeed، WP Rocket...)، فرموز nonce المخزنة تنتهي صلاحيتها وقد تحظر طلبات حقيقية."
+
+msgid "Orders per phone"
+msgstr "الطلبات لكل رقم هاتف"
+
+msgid "orders every"
+msgstr "طلبات كل"
+
+msgid "hours"
+msgstr "ساعات"
+
+msgid "0 = unlimited."
+msgstr "0 = غير محدود."
+
+msgid "Auto-block"
+msgstr "الحظر التلقائي"
+
+msgid "Block a phone after"
+msgstr "حظر الرقم بعد"
+
+msgid "refused or cancelled orders"
+msgstr "طلبات مرفوضة أو ملغاة"
+
+msgid "Counts orders with the Failed or Cancelled status. The phone is added to the blocked phones below. 0 = off."
+msgstr "يحتسب الطلبات ذات الحالة «فشل» أو «ملغي». يُضاف الرقم إلى الأرقام المحظورة أدناه. 0 = معطّل."
+
+msgid "Create the order and flag it as a possible duplicate"
+msgstr "إنشاء الطلب ووسمه كتكرار محتمل"
+
+msgid "Refuse the new order"
+msgstr "رفض الطلب الجديد"
+
+msgid "Duplicate orders"
+msgstr "الطلبات المكررة"
+
+msgid "Same phone and same product within"
+msgstr "نفس الهاتف ونفس المنتج خلال"
+
+msgid "0 = off. Refused or cancelled orders are ignored."
+msgstr "0 = معطّل. يتم تجاهل الطلبات المرفوضة أو الملغاة."
+
+msgid "Blocked phones"
+msgstr "الأرقام المحظورة"
+
+msgid "One per line."
+msgstr "واحد في كل سطر."
+
+msgid "Blocked IPs"
+msgstr "عناوين IP المحظورة"
+
+msgid "One per line. Careful: Algerian mobile operators share IPs between many customers."
+msgstr "واحد في كل سطر. انتبه: مشغلو الهاتف المحمول في الجزائر يتشاركون عناوين IP بين عدد كبير من العملاء."
+
+msgid "Export"
+msgstr "تصدير"
+
+msgid "Copy this JSON to back up your settings or move them to another store."
+msgstr "انسخ JSON هذا لحفظ نسخة احتياطية من إعداداتك أو نقلها إلى متجر آخر."
+
+msgid "Import"
+msgstr "استيراد"
+
+msgid "Import settings"
+msgstr "استيراد الإعدادات"
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+msgid "Reset all settings to defaults? Communes are kept."
+msgstr "إعادة كل الإعدادات إلى القيم الافتراضية؟ يتم الاحتفاظ بالبلديات."
+
+msgid "Reset to defaults"
+msgstr "إعادة إلى القيم الافتراضية"
+
+msgid "ByteCraftDZ COD form"
+msgstr "نموذج ByteCraftDZ COD"
+
+msgid "Disable the cash on delivery form for this product"
+msgstr "تعطيل نموذج الدفع عند الاستلام لهذا المنتج"
+
+msgid "Quantity offers"
+msgstr "عروض الكمية"
+
+msgid "One offer per line: quantity | total price | label (optional). Example: 2 | 4500 | Best seller. Leave empty to show the normal quantity selector."
+msgstr "عرض واحد في كل سطر: الكمية | السعر الإجمالي | التسمية (اختياري). مثال: 2 | 4500 | الأكثر مبيعًا. اتركه فارغًا لعرض محدد الكمية العادي."
+
+msgid "Choose a courier in ByteCraftDZ COD > Courier API."
+msgstr "اختر شركة توصيل من ByteCraftDZ COD > API شركة التوصيل."
+
+msgid "This order already has a tracking number."
+msgstr "يحتوي هذا الطلب على رقم تتبع بالفعل."
+
+msgid "Couriers only accept the 58 wilaya codes. Wilayas 59-69 need the dzcod_courier_wilaya_code filter."
+msgstr "لا تقبل شركات التوصيل سوى رموز الولايات الـ58. الولايات 59-69 تحتاج إلى الفلتر dzcod_courier_wilaya_code."
+
+msgid "The order has no valid Algerian phone number."
+msgstr "لا يحتوي الطلب على رقم هاتف جزائري صالح."
+
+#, php-format
+msgid "ByteCraftDZ COD: sending to %1$s failed: %2$s"
+msgstr "ByteCraftDZ COD: فشل الإرسال إلى %1$s: %2$s"
+
+#, php-format
+msgid "ByteCraftDZ COD: sent to %1$s, tracking %2$s."
+msgstr "ByteCraftDZ COD: تم الإرسال إلى %1$s، رقم التتبع %2$s."
+
+msgid "No stop-desk found in this wilaya."
+msgstr "لم يتم العثور على مكتب (Stop Desk) في هذه الولاية."
+
+msgid "Courier error"
+msgstr "خطأ شركة التوصيل"
+
+msgid "No tracking number returned."
+msgstr "لم يتم إرجاع رقم تتبع."
+
+msgid "Parcel refused"
+msgstr "طرد مرفوض"
+
+msgid "Commune not found at the courier. Check the commune spelling on the order."
+msgstr "البلدية غير موجودة لدى شركة التوصيل. تحقق من كتابة البلدية في الطلب."
+
+msgid "Enter the platform URL of your Ecotrack courier."
+msgstr "أدخل رابط منصة شركة التوصيل Ecotrack الخاصة بك."
+
+msgid "Invalid credentials"
+msgstr "بيانات اعتماد غير صالحة"
+
+msgid "Choose a courier first."
+msgstr "اختر شركة توصيل أولًا."
+
+#, php-format
+msgid "ByteCraftDZ COD: delivered (courier status: %s)."
+msgstr "ByteCraftDZ COD: تم التوصيل (حالة شركة التوصيل: %s)."
+
+#, php-format
+msgid "ByteCraftDZ COD: returned or refused (courier status: %s)."
+msgstr "ByteCraftDZ COD: مرتجع أو مرفوض (حالة شركة التوصيل: %s)."
+
+msgid "Courier (ByteCraftDZ COD)"
+msgstr "شركة التوصيل (ByteCraftDZ COD)"
+
+msgid "Connect a courier"
+msgstr "ربط شركة توصيل"
+
+#, php-format
+msgid "Send to %s"
+msgstr "إرسال إلى %s"
+
+msgid "Tracking:"
+msgstr "التتبع:"
+
+msgid "Status:"
+msgstr "الحالة:"
+
+#, php-format
+msgid "Checked %s ago"
+msgstr "تم التحقق منذ %s"
+
+msgid "Print the label"
+msgstr "طباعة الملصق"
+
+msgid "Refresh status"
+msgstr "تحديث الحالة"
+
+msgid "Remove the tracking number from this order? The parcel stays at the courier."
+msgstr "إزالة رقم التتبع من هذا الطلب؟ يبقى الطرد لدى شركة التوصيل."
+
+msgid "Remove tracking"
+msgstr "إزالة التتبع"
+
+msgid "You are not allowed to do this."
+msgstr "غير مسموح لك بالقيام بهذا."
+
+msgid "Connection works."
+msgstr "الاتصال يعمل."
+
+#, php-format
+msgid "Status read for %d parcels."
+msgstr "تمت قراءة الحالة لـ %d طرد."
+
+msgid "Order not found."
+msgstr "لم يتم العثور على الطلب."
+
+#, php-format
+msgid "Sent. Tracking: %s"
+msgstr "تم الإرسال. رقم التتبع: %s"
+
+msgid "Status updated."
+msgstr "تم تحديث الحالة."
+
+msgid "The courier did not return a status for this parcel."
+msgstr "لم تُرجع شركة التوصيل حالة لهذا الطرد."
+
+msgid "ByteCraftDZ COD: tracking number removed."
+msgstr "ByteCraftDZ COD: تمت إزالة رقم التتبع."
+
+#, php-format
+msgid "%d orders sent to the courier."
+msgstr "تم إرسال %d طلب إلى شركة التوصيل."
+
+msgid "Send orders to your delivery company in one click, then the plugin reads the delivery status every hour. Delivered parcels complete the order. Returned parcels mark it as failed, which counts in the customer risk and the auto-block."
+msgstr "أرسل الطلبات إلى شركة التوصيل بنقرة واحدة، ثم تقرأ الإضافة حالة التوصيل كل ساعة. الطرود المسلَّمة تُكمل الطلب. الطرود المرتجعة تجعله «فشل»، وهذا يُحتسب في مخاطر العميل والحظر التلقائي."
+
+msgid "Courier"
+msgstr "شركة التوصيل"
+
+msgid "API ID"
+msgstr "API ID"
+
+msgid "Yalidine and Guepex only."
+msgstr "Yalidine و Guepex فقط."
+
+msgid "API token"
+msgstr "رمز API"
+
+msgid "Yalidine / Guepex: API token. ZR Express: Token. NOEST: API token. Maystro: token. Ecotrack: API token."
+msgstr "Yalidine / Guepex: رمز API. ZR Express: الرمز (Token). NOEST: رمز API. Maystro: الرمز (token). Ecotrack: رمز API."
+
+msgid "Key / user GUID"
+msgstr "المفتاح / user GUID"
+
+msgid "ZR Express: Key. NOEST: user GUID."
+msgstr "ZR Express: المفتاح (Key). NOEST: user GUID."
+
+msgid "Ecotrack platform URL"
+msgstr "رابط منصة Ecotrack"
+
+msgid "Ecotrack only, for example https://anderson-ecommerce.ecotrack.dz or https://platform.dhd-dz.com"
+msgstr "Ecotrack فقط، مثال: https://anderson-ecommerce.ecotrack.dz أو https://platform.dhd-dz.com"
+
+msgid "Ship from wilaya"
+msgstr "ولاية الشحن"
+
+msgid "Code of the wilaya where parcels are picked up (Yalidine and Guepex)."
+msgstr "رمز الولاية التي تُستلم منها الطرود (Yalidine و Guepex)."
+
+msgid "Parcel weight"
+msgstr "وزن الطرد"
+
+msgid "Send automatically"
+msgstr "الإرسال التلقائي"
+
+msgid "No, I send orders myself"
+msgstr "لا، أرسل الطلبات بنفسي"
+
+msgid "When the order becomes Processing"
+msgstr "عندما يصبح الطلب «قيد التنفيذ»"
+
+msgid "When the order becomes On hold"
+msgstr "عندما يصبح الطلب «قيد الانتظار»"
+
+msgid "When the order becomes Completed"
+msgstr "عندما يصبح الطلب «مكتمل»"
+
+msgid "Tip: create orders as On hold (General tab), confirm them by phone, then move them to Processing to send them."
+msgstr "نصيحة: أنشئ الطلبات بحالة «قيد الانتظار» (تبويب عام)، وأكّدها عبر الهاتف، ثم انقلها إلى «قيد التنفيذ» لإرسالها."
+
+msgid "Delivery status"
+msgstr "حالة التوصيل"
+
+msgid "Read the delivery status every hour and update the orders"
+msgstr "قراءة حالة التوصيل كل ساعة وتحديث الطلبات"
+
+msgid "Delivered parcel"
+msgstr "الطرد المسلَّم"
+
+msgid "Returned parcel"
+msgstr "الطرد المرتجع"
+
+msgid "Test the connection"
+msgstr "اختبار الاتصال"
+
+msgid "Read statuses now"
+msgstr "قراءة الحالات الآن"
+
+msgid "Save the settings before testing. To send several orders at once, select them in WooCommerce > Orders and choose \"Send to ...\" in Bulk actions."
+msgstr "احفظ الإعدادات قبل الاختبار. لإرسال عدة طلبات دفعة واحدة، حددها في WooCommerce > الطلبات واختر «إرسال إلى ...» من الإجراءات الجماعية."
+
+msgid "ByteCraftDZ COD abandoned orders"
+msgstr "الطلبات المتروكة - ByteCraftDZ COD"
+
+msgid "Capture abandoned orders"
+msgstr "التقاط الطلبات المتروكة"
+
+msgid "Save the phone number and details when a customer fills the form without submitting it"
+msgstr "حفظ رقم الهاتف والبيانات عندما يملأ العميل النموذج دون إرساله"
+
+msgid "Saved when a valid phone number is typed. Removed automatically when the customer places the order."
+msgstr "يُحفظ عند كتابة رقم هاتف صالح. ويُحذف تلقائيًا عندما يقدّم العميل الطلب."
+
+msgid "Consent notice"
+msgstr "إشعار الموافقة"
+
+msgid "Show the consent notice under the form"
+msgstr "عرض إشعار الموافقة أسفل النموذج"
+
+msgid "Edit the text in the Texts tab. Keep it on: customers must know their number is saved before they submit."
+msgstr "عدّل النص في تبويب النصوص. أبقِه مفعّلًا: يجب أن يعرف العملاء أن رقمهم يُحفظ قبل الإرسال."
+
+msgid "Keep for"
+msgstr "الاحتفاظ لمدة"
+
+msgid "days"
+msgstr "أيام"
+
+msgid "Older entries are deleted every day."
+msgstr "تُحذف الإدخالات الأقدم يوميًا."
+
+msgid "No abandoned orders."
+msgstr "لا توجد طلبات متروكة."
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Wilaya / commune"
+msgstr "الولاية / البلدية"
+
+msgid "Product"
+msgstr "المنتج"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Cart"
+msgstr "السلة"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete all abandoned orders?"
+msgstr "حذف كل الطلبات المتروكة؟"
+
+msgid "Delete all"
+msgstr "حذف الكل"
+
+msgid "Cash on delivery"
+msgstr "الدفع عند الاستلام"
+
+msgid "Order placed from the ByteCraftDZ COD form."
+msgstr "طلب مقدَّم من نموذج ByteCraftDZ COD."
+
+#, php-format
+msgid "ByteCraftDZ COD: possible duplicate of order #%s (same phone and product)."
+msgstr "ByteCraftDZ COD: تكرار محتمل للطلب #%s (نفس الهاتف والمنتج)."
+
+msgid "Delivery:"
+msgstr "التوصيل:"
+
+msgid "Company:"
+msgstr "الشركة:"
+
+msgid "Wilaya:"
+msgstr "الولاية:"
+
+msgid "Commune:"
+msgstr "البلدية:"
+
+msgid "Phone 2:"
+msgstr "الهاتف 2:"
+
+msgid "Quantity offer (qty / price):"
+msgstr "عرض الكمية (الكمية / السعر):"
+
+msgid "Delivery"
+msgstr "التوصيل"
+
+msgid "Delivery company"
+msgstr "شركة التوصيل"
+
+msgid "Phone 2"
+msgstr "الهاتف 2"
+
+#, php-format
+msgid "ByteCraftDZ COD: %1$s was blocked automatically after %2$d refused or cancelled orders."
+msgstr "ByteCraftDZ COD: تم حظر %1$s تلقائيًا بعد %2$d طلبات مرفوضة أو ملغاة."
+
+msgid "Customer risk (ByteCraftDZ COD)"
+msgstr "مخاطر العميل (ByteCraftDZ COD)"
+
+msgid "No phone number on this order."
+msgstr "لا يوجد رقم هاتف في هذا الطلب."
+
+msgid "New customer"
+msgstr "عميل جديد"
+
+msgid "Trusted customer"
+msgstr "عميل موثوق"
+
+msgid "Caution"
+msgstr "تنبيه"
+
+msgid "High risk"
+msgstr "خطر مرتفع"
+
+msgid "Blocked"
+msgstr "محظور"
+
+msgid "Orders"
+msgstr "الطلبات"
+
+msgid "Delivered"
+msgstr "تم التوصيل"
+
+msgid "Refused / cancelled"
+msgstr "مرفوض / ملغي"
+
+msgid "In progress"
+msgstr "جارية"
+
+msgid "Possible duplicate of"
+msgstr "تكرار محتمل لـ"
+
+msgid "Other orders"
+msgstr "طلبات أخرى"
+
+msgid "Unblock this phone"
+msgstr "إلغاء حظر هذا الرقم"
+
+msgid "Block this phone number? New orders from it will be refused."
+msgstr "حظر رقم الهاتف هذا؟ سيتم رفض الطلبات الجديدة منه."
+
+msgid "Block this phone"
+msgstr "حظر هذا الرقم"
+
+#, php-format
+msgid "ByteCraftDZ COD: %s was added to the blocked phones."
+msgstr "ByteCraftDZ COD: تمت إضافة %s إلى الأرقام المحظورة."
+
+#, php-format
+msgid "ByteCraftDZ COD: %s was removed from the blocked phones."
+msgstr "ByteCraftDZ COD: تمت إزالة %s من الأرقام المحظورة."
+
+msgid "The phone number was blocked."
+msgstr "تم حظر رقم الهاتف."
+
+msgid "The phone number was unblocked."
+msgstr "تم إلغاء حظر رقم الهاتف."
+
+msgid "Order"
+msgstr "الطلب"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Company"
+msgstr "الشركة"
+
+msgid "Products"
+msgstr "المنتجات"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Note"
+msgstr "ملاحظة"
+
+msgid "Tracking"
+msgstr "التتبع"
+
+msgid "Google Sheets sync is off."
+msgstr "مزامنة Google Sheets معطّلة."
+
+msgid "No order to send yet."
+msgstr "لا يوجد طلب لإرساله بعد."
+
+msgid "Test sent: the last order was written to the sheet."
+msgstr "تم إرسال الاختبار: تمت كتابة آخر طلب في الجدول."
+
+msgid "The sheet did not answer \"ok\". Check the web app URL and that access is set to \"Anyone\"."
+msgstr "لم يُجب الجدول بـ «ok». تحقق من رابط تطبيق الويب ومن ضبط الوصول على «أي شخص»."
+
+msgid "Each new order is added as a row in your Google Sheet, and the row is updated when the order status changes. Your call-center team can work from the sheet."
+msgstr "تُضاف كل طلبية جديدة كصف في Google Sheet، ويتم تحديث الصف عند تغيّر حالة الطلب. يمكن لفريق مركز الاتصال العمل من الجدول."
+
+msgid "Sync orders"
+msgstr "مزامنة الطلبات"
+
+msgid "Send orders to Google Sheets"
+msgstr "إرسال الطلبات إلى Google Sheets"
+
+msgid "Web app URL"
+msgstr "رابط تطبيق الويب"
+
+msgid "Starts with https://script.google.com/macros/s/"
+msgstr "يبدأ بـ https://script.google.com/macros/s/"
+
+msgid "Secret"
+msgstr "كلمة السر"
+
+msgid "Any password you choose. The same value is written in the script below, so only your store can write to the sheet."
+msgstr "أي كلمة مرور تختارها. تُكتب نفس القيمة في السكربت أدناه، حتى يتمكن متجرك فقط من الكتابة في الجدول."
+
+msgid "Status updates"
+msgstr "تحديثات الحالة"
+
+msgid "Update the row when the order status or tracking number changes"
+msgstr "تحديث الصف عند تغيّر حالة الطلب أو رقم التتبع"
+
+msgid "Setup"
+msgstr "الإعداد"
+
+msgid "Create a Google Sheet, then open Extensions > Apps Script."
+msgstr "أنشئ Google Sheet، ثم افتح الإضافات > Apps Script."
+
+msgid "Replace the code with the script below and save."
+msgstr "استبدل الكود بالسكربت أدناه واحفظ."
+
+msgid "Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the web app URL into the field above."
+msgstr "نشر > عملية نشر جديدة > تطبيق ويب. التنفيذ باسم: أنا. من يمكنه الوصول: أي شخص. انسخ رابط تطبيق الويب في الحقل أعلاه."
+
+msgid "Save the settings, then click \"Send a test\"."
+msgstr "احفظ الإعدادات، ثم انقر «إرسال اختبار»."
+
+msgid "Send a test (last order)"
+msgstr "إرسال اختبار (آخر طلب)"
+
+msgid "Export to CSV"
+msgstr "تصدير إلى CSV"
+
+msgid "Download the orders placed with the form. The file opens in Excel and Google Sheets."
+msgstr "تنزيل الطلبات المقدَّمة عبر النموذج. يُفتح الملف في Excel و Google Sheets."
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+msgid "Last 30 days"
+msgstr "آخر 30 يومًا"
+

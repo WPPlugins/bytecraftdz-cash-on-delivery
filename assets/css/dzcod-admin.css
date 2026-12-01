@@ -1,6 +1,20 @@
 .dzcod-admin .dzcod-settings-form { max-width: 1200px; }
 .dzcod-admin .nav-tab-wrapper { margin-bottom: 12px; }
 
+/* ByteCraftDZ panel */
+.dzcod-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; max-width: 1200px; margin: 12px 0 16px; padding: 12px 16px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; }
+.dzcod-brand-logo { flex: 0 0 auto; border-radius: 10px; }
+.dzcod-brand-text { flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px; }
+.dzcod-brand-text strong { font-size: 14px; }
+.dzcod-brand-text span { color: #50575e; }
+.dzcod-brand-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.dzcod-brand-links .button { display: inline-flex; align-items: center; gap: 4px; }
+.dzcod-brand-links .dashicons { font-size: 16px; width: 16px; height: 16px; }
+.dzcod-hanuti { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; background: #f0f6fc; border-radius: 6px; }
+.dzcod-hanuti > .dashicons { font-size: 28px; width: 28px; height: 28px; color: #2271b1; }
+.dzcod-hanuti-text { flex: 1 1 300px; display: flex; flex-direction: column; gap: 2px; }
+.dzcod-hanuti-text span { color: #50575e; }
+
 .dzcod-fields-table td,
 .dzcod-fields-table th { vertical-align: middle; }
 .dzcod-fields-table .regular-text { width: 100%; max-width: 260px; }

@@ -65,7 +65,21 @@ class DZCOD_Order {
 		if ( ! $item->is_in_stock() ) {
 			self::fail( $t['txt_out_of_stock'] );
 		}
-		if ( $item->managing_stock() && ! $item->backorders_allowed() && $qty > (int) $item->get_stock_quantity() ) {
+
+		// Quantity offer: fixed quantity and total price, computed here from the product settings.
+		$total  = null;
+		$offers = DZCOD_Settings::product_offers( $product );
+		if ( $offers ) {
+			$index = '' === $in['offer'] ? 0 : absint( $in['offer'] );
+			if ( ! isset( $offers[ $index ] ) ) {
+				self::fail( $t['msg_error'] );
+			}
+			$qty   = $offers[ $index ]['qty'];
+			$total = (float) $offers[ $index ]['price'];
+			if ( $item->managing_stock() && ! $item->backorders_allowed() && $qty > (int) $item->get_stock_quantity() ) {
+				self::fail( $t['txt_out_of_stock'] );
+			}
+		} elseif ( $item->managing_stock() && ! $item->backorders_allowed() && $qty > (int) $item->get_stock_quantity() ) {
 			$qty = max( 1, (int) $item->get_stock_quantity() );
 		}
 
@@ -73,6 +87,7 @@ class DZCOD_Order {
 			'product' => $item,
 			'qty'     => $qty,
 			'args'    => $args,
+			'total'   => $total,
 		);
 	}
 
@@ -130,6 +145,7 @@ class DZCOD_Order {
 			'mode'          => sanitize_key( DZCOD_Settings::posted( 'mode' ) ),
 			'delivery_type' => sanitize_key( DZCOD_Settings::posted( 'delivery_type' ) ),
 			'company'       => sanitize_key( DZCOD_Settings::posted( 'company' ) ),
+			'offer'         => sanitize_text_field( DZCOD_Settings::posted( 'offer' ) ),
 		);
 
 		if ( $sec['honeypot'] && '' !== DZCOD_Settings::posted( 'dzcod_hp' ) ) {
@@ -221,10 +237,19 @@ class DZCOD_Order {
 		$phone = $data['phone'];
 		$ip    = WC_Geolocation::get_ip_address();
 
-		$blocked_phones = array_map( array( 'DZCOD_Settings', 'normalize_phone' ), preg_split( '/\s+/', $sec['blocked_phones'], -1, PREG_SPLIT_NO_EMPTY ) );
-		$blocked_ips    = preg_split( '/\s+/', $sec['blocked_ips'], -1, PREG_SPLIT_NO_EMPTY );
-		if ( in_array( $phone, $blocked_phones, true ) || ( $ip && in_array( $ip, $blocked_ips, true ) ) ) {
+		$blocked_ips = preg_split( '/\s+/', $sec['blocked_ips'], -1, PREG_SPLIT_NO_EMPTY );
+		if ( DZCOD_Risk::is_blocked( $phone ) || ( $ip && in_array( $ip, $blocked_ips, true ) ) ) {
 			self::fail( $t['msg_blocked'] );
+		}
+		if ( DZCOD_Risk::over_bad_threshold( $phone ) ) {
+			DZCOD_Risk::set_blocked( $phone, true );
+			self::fail( $t['msg_blocked'] );
+		}
+
+		// --- Duplicate orders ---------------------------------------------
+		$duplicate = DZCOD_Risk::find_duplicate( $phone, wp_list_pluck( $items, 'product' ) );
+		if ( $duplicate && 'block' === $sec['duplicate_action'] ) {
+			self::fail( $t['msg_duplicate'] );
 		}
 
 		$rl_key = 'dzcod_rl_' . md5( $phone );
@@ -256,7 +281,15 @@ class DZCOD_Order {
 			}
 
 			foreach ( $items as $line ) {
-				$order->add_product( $line['product'], $line['qty'], $line['args'] );
+				$args = $line['args'];
+				if ( isset( $line['total'] ) && null !== $line['total'] ) {
+					$args['subtotal'] = $line['total'];
+					$args['total']    = $line['total'];
+				}
+				$order->add_product( $line['product'], $line['qty'], $args );
+				if ( isset( $args['total'] ) ) {
+					$order->update_meta_data( '_dzcod_offer', $line['qty'] . ' / ' . wc_format_decimal( $line['total'] ) );
+				}
 			}
 
 			$commune = isset( $data['commune'] ) ? $data['commune'] : '';
@@ -318,12 +351,24 @@ class DZCOD_Order {
 			if ( $custom ) {
 				$order->update_meta_data( '_dzcod_custom', $custom );
 			}
+			if ( $duplicate ) {
+				$order->update_meta_data( '_dzcod_duplicate_of', $duplicate->get_id() );
+			}
 
 			$order->calculate_totals( wc_tax_enabled() );
 			do_action( 'dzcod_before_order_status', $order, $data );
 
 			$status = in_array( $g['order_status'], array( 'processing', 'on-hold', 'pending' ), true ) ? $g['order_status'] : 'processing';
 			$order->update_status( $status, __( 'Order placed from the ByteCraftDZ COD form.', 'bytecraftdz-cash-on-delivery' ) );
+			if ( $duplicate ) {
+				$order->add_order_note(
+					sprintf(
+						/* translators: %s: order number. */
+						__( 'ByteCraftDZ COD: possible duplicate of order #%s (same phone and product).', 'bytecraftdz-cash-on-delivery' ),
+						$duplicate->get_order_number()
+					)
+				);
+			}
 		} catch ( Exception $e ) {
 			wc_get_logger()->error( 'ByteCraftDZ COD order failed: ' . $e->getMessage(), array( 'source' => 'bytecraftdz-cod' ) );
 			self::fail( $t['msg_error'] );
@@ -384,6 +429,9 @@ class DZCOD_Order {
 		}
 		if ( $order->get_meta( '_dzcod_phone2' ) ) {
 			echo '<strong>' . esc_html__( 'Phone 2:', 'bytecraftdz-cash-on-delivery' ) . '</strong> ' . esc_html( $order->get_meta( '_dzcod_phone2' ) ) . '<br>';
+		}
+		if ( $order->get_meta( '_dzcod_offer' ) ) {
+			echo '<strong>' . esc_html__( 'Quantity offer (qty / price):', 'bytecraftdz-cash-on-delivery' ) . '</strong> ' . esc_html( $order->get_meta( '_dzcod_offer' ) ) . '<br>';
 		}
 		$custom = $order->get_meta( '_dzcod_custom' );
 		if ( is_array( $custom ) ) {

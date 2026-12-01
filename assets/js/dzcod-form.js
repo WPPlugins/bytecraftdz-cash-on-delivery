@@ -238,11 +238,38 @@
 		}
 
 		function clampQty() {
-			if (!qtyInput || qtyInput.type === 'hidden') return;
+			if (!qtyInput || qtyInput.type === 'hidden' || offers.length) return;
 			var q = getQty(), max = maxQty();
 			if (max > 0 && q > max) q = max;
 			qtyInput.value = q;
 			if (max > 0) qtyInput.max = max; else qtyInput.removeAttribute('max');
+		}
+
+		// Quantity offers: "2 for 4500". The offer sets the quantity and the product total.
+		var offers = P.offers || [];
+		function currentOffer() {
+			if (!offers.length) return null;
+			var r = $('[name="offer"]:checked', form);
+			var o = r ? offers[parseInt(r.value, 10)] : null;
+			return o || null;
+		}
+		$$('[name="offer"]', form).forEach(function (r) {
+			r.addEventListener('change', function () {
+				var o = currentOffer();
+				if (o && qtyInput) qtyInput.value = o.qty;
+				$$('.dzcod-offer', form).forEach(function (el) { el.classList.toggle('is-active', $('input', el).checked); });
+				update();
+			});
+		});
+		function updateOfferSavings() {
+			var unit = unitPrice();
+			$$('.dzcod-offer', form).forEach(function (el) {
+				var o = offers[parseInt(el.getAttribute('data-index'), 10)];
+				var saveEl = $('.dzcod-offer-save', el);
+				if (!o || !saveEl) return;
+				var saved = unit === null ? 0 : unit * o.qty - o.price;
+				saveEl.textContent = saved > 0 ? (T.txt_save || '') + ' ' + formatPrice(saved) : '';
+			});
 		}
 
 		$$('.dzcod-qty-btn', form).forEach(function (b) {
@@ -381,9 +408,12 @@
 		// Summary
 		// ---------------------------------------------------------------
 		function update() {
+			var offer = isCart ? null : currentOffer();
+			if (offer && qtyInput) qtyInput.value = offer.qty;
 			var qty = getQty();
 			var price = isCart ? P.subtotal : unitPrice();
-			var subtotal = isCart ? P.subtotal : (price === null ? 0 : price * qty);
+			var subtotal = isCart ? P.subtotal : (price === null ? 0 : (offer ? offer.price : price * qty));
+			if (offer) updateOfferSavings();
 			updateDeliveryOptions(subtotal);
 
 			var ship = shippingFor(deliveryType(), subtotal);
@@ -484,6 +514,32 @@
 			});
 		});
 
+		// ---------------------------------------------------------------
+		// Abandoned orders: save the details once a valid phone is typed
+		// ---------------------------------------------------------------
+		var leadTimer = null, leadSent = '', orderDone = false;
+		function saveLead() {
+			if (!S.leads || orderDone) return;
+			var phoneEl = $('[name="phone"]', form);
+			var phone = phoneEl ? normalizePhone(phoneEl.value) : '';
+			if (!/^0[567]\d{8}$/.test(phone)) return;
+			var fd = new FormData(form);
+			var sig = [phone, fd.get('name'), fd.get('wilaya'), fd.get('commune'), fd.get('address'), fd.get('variation_id'), fd.get('quantity')].join('|');
+			if (sig === leadSent) return;
+			leadSent = sig;
+			fd.append('action', 'dzcod_save_lead');
+			fd.append('nonce', D.nonce || '');
+			fetch(D.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' }).catch(function () {});
+		}
+		if (S.leads) {
+			$$('input, select, textarea', form).forEach(function (el) {
+				el.addEventListener('change', function () {
+					clearTimeout(leadTimer);
+					leadTimer = setTimeout(saveLead, 1500);
+				});
+			});
+		}
+
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
 			if (form.classList.contains('is-loading')) return;
@@ -507,6 +563,8 @@
 				.then(function (r) { return r.json(); })
 				.then(function (res) {
 					if (res && res.success) {
+						orderDone = true;
+						clearTimeout(leadTimer);
 						track(res.data);
 						if (res.data.redirect) {
 							window.location.href = res.data.redirect;

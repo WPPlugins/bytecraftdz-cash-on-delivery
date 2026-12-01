@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ByteCraftDZ Cash on Delivery for WooCommerce
  * Description:       Highly customizable one-page Cash On Delivery order form for Algerian WooCommerce stores: 69 wilayas (or the previous 58), communes, per-wilaya home/stop-desk shipping, product variations, custom fields and full style control.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Author:            ByteCraftDZ
  * Author URI:        https://www.facebook.com/bytecraftdz
  * Requires at least: 6.0
@@ -10,13 +10,14 @@
  * Requires Plugins:  woocommerce
  * WC requires at least: 7.0
  * Text Domain:       bytecraftdz-cash-on-delivery
+ * Domain Path:       /languages
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DZCOD_VERSION', '1.0.1' );
+define( 'DZCOD_VERSION', '1.1.0' );
 define( 'DZCOD_FILE', __FILE__ );
 define( 'DZCOD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DZCOD_URL', plugin_dir_url( __FILE__ ) );
@@ -48,17 +49,42 @@ add_action(
 		require_once DZCOD_PATH . 'includes/class-dzcod-frontend.php';
 		require_once DZCOD_PATH . 'includes/class-dzcod-order.php';
 		require_once DZCOD_PATH . 'includes/class-dzcod-cart.php';
+		require_once DZCOD_PATH . 'includes/class-dzcod-risk.php';
+		require_once DZCOD_PATH . 'includes/class-dzcod-leads.php';
+		require_once DZCOD_PATH . 'includes/class-dzcod-sheets.php';
+		require_once DZCOD_PATH . 'includes/class-dzcod-courier.php';
 
 		add_filter( 'woocommerce_states', array( 'DZCOD_Settings', 'woocommerce_states' ) );
 
 		DZCOD_Frontend::init();
 		DZCOD_Order::init();
 		DZCOD_Cart::init();
+		DZCOD_Risk::init();
+		DZCOD_Leads::init();
+		DZCOD_Sheets::init();
+		DZCOD_Courier::init();
 
 		if ( is_admin() ) {
 			require_once DZCOD_PATH . 'includes/class-dzcod-admin.php';
 			DZCOD_Admin::init();
 		}
+	}
+);
+
+// Bundled French and Arabic translations (WordPress.org language packs, when present, take priority).
+add_action(
+	'init',
+	function () {
+		load_plugin_textdomain( 'bytecraftdz-cash-on-delivery', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- ships its own translations.
+	}
+);
+
+// Stop the background jobs when the plugin is deactivated.
+register_deactivation_hook(
+	__FILE__,
+	function () {
+		wp_clear_scheduled_hook( 'dzcod_purge_leads' );
+		wp_clear_scheduled_hook( 'dzcod_courier_sync' );
 	}
 );
 
