@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -159,6 +159,12 @@ Yes. The plugin includes controls for text, colors, layout and fields. Extra sty
 Yes. Submitted forms create WooCommerce orders, with a configurable order status.
 
 == Changelog ==
+
+= 1.1.1 =
+
+* Quantity offers now apply in the cart: a line gets the biggest offer that fits its quantity, and the rest is charged at the normal price.
+* Fixed abandoned orders that came back right after the customer placed the order.
+* Abandoned cart orders now list the products in the cart.
 
 = 1.1.0 =
 

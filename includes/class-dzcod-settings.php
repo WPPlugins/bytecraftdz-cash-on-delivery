@@ -737,6 +737,41 @@ class DZCOD_Settings {
 		return (array) apply_filters( 'dzcod_product_offers', $offers, $product );
 	}
 
+	/**
+	 * Price of a cart line with the quantity offers: the biggest offer that fits the
+	 * quantity, plus the remaining pieces at the normal price.
+	 *
+	 * @param WC_Product $product Product or variation.
+	 * @param int        $qty     Quantity.
+	 * @return array{total: float, offer: array}|null Null when no offer lowers the price.
+	 */
+	public static function offer_price( $product, $qty ) {
+		$qty = (int) $qty;
+		if ( ! $product instanceof WC_Product || $qty < 1 ) {
+			return null;
+		}
+		$best = null;
+		foreach ( self::product_offers( $product ) as $offer ) {
+			if ( $offer['qty'] <= $qty && ( null === $best || $offer['qty'] > $best['qty'] ) ) {
+				$best = $offer;
+			}
+		}
+		if ( null === $best ) {
+			return null;
+		}
+		// Fresh copy: the cart may already have changed the price of this object.
+		$fresh = wc_get_product( $product->get_id() );
+		$unit  = (float) wc_get_price_to_display( $fresh ? $fresh : $product );
+		$total = (float) $best['price'] + ( $qty - $best['qty'] ) * $unit;
+		if ( $total >= $unit * $qty ) {
+			return null;
+		}
+		return array(
+			'total' => $total,
+			'offer' => $best,
+		);
+	}
+
 	/** Custom field options (one per line) as an array. */
 	public static function field_options( $field ) {
 		if ( empty( $field['options'] ) ) {

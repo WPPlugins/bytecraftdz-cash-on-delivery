@@ -519,7 +519,8 @@
 		// ---------------------------------------------------------------
 		var leadTimer = null, leadSent = '', orderDone = false;
 		function saveLead() {
-			if (!S.leads || orderDone) return;
+			// Never while the order is being sent: it would re-create the lead the order just removed.
+			if (!S.leads || orderDone || form.classList.contains('is-loading')) return;
 			var phoneEl = $('[name="phone"]', form);
 			var phone = phoneEl ? normalizePhone(phoneEl.value) : '';
 			if (!/^0[567]\d{8}$/.test(phone)) return;
@@ -558,6 +559,7 @@
 
 			form.classList.add('is-loading');
 			submitBtn.disabled = true;
+			clearTimeout(leadTimer);
 
 			fetch(D.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' })
 				.then(function (r) { return r.json(); })

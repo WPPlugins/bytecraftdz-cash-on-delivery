@@ -17,6 +17,35 @@ class DZCOD_Cart {
 		add_shortcode( 'dzcod_cart', array( __CLASS__, 'shortcode' ) );
 		add_filter( 'the_content', array( __CLASS__, 'cart_page_content' ), 20 );
 		add_action( 'template_redirect', array( __CLASS__, 'redirect_checkout' ) );
+		add_action( 'woocommerce_before_calculate_totals', array( __CLASS__, 'apply_offers' ), 20 );
+	}
+
+	/** Quantity offers also count in the WooCommerce cart totals (mini cart, blocks). */
+	public static function apply_offers( $cart ) {
+		if ( ! self::enabled() || ! $cart instanceof WC_Cart ) {
+			return;
+		}
+		foreach ( $cart->get_cart() as $line ) {
+			$price = DZCOD_Settings::offer_price( $line['data'], $line['quantity'] );
+			if ( $price ) {
+				$line['data']->set_price( $price['total'] / (int) $line['quantity'] );
+			}
+		}
+	}
+
+	/** Value of the pieces just added (for the pixels), offers included. */
+	private static function added_value( $product, $qty ) {
+		$offer = DZCOD_Settings::offer_price( $product, $qty );
+		return $offer ? $offer['total'] : (float) wc_get_price_to_display( $product ) * $qty;
+	}
+
+	/** Displayed total of a cart line, offers included. */
+	public static function line_total( $line ) {
+		$price = DZCOD_Settings::offer_price( $line['data'], $line['quantity'] );
+		if ( $price ) {
+			return $price['total'];
+		}
+		return (float) wc_get_price_to_display( $line['data'] ) * (int) $line['quantity'];
 	}
 
 	public static function enabled() {
@@ -91,7 +120,7 @@ class DZCOD_Cart {
 				'count'    => WC()->cart->get_cart_contents_count(),
 				'cartUrl'  => wc_get_cart_url(),
 				'message'  => $t['txt_added'],
-				'value'    => (float) wc_get_price_to_display( $variation_id ? wc_get_product( $variation_id ) : $product ) * $qty,
+				'value'    => self::added_value( $variation_id ? wc_get_product( $variation_id ) : $product, $qty ),
 				'currency' => get_woocommerce_currency(),
 			)
 		);
@@ -139,7 +168,7 @@ class DZCOD_Cart {
 	private static function subtotal() {
 		$total = 0.0;
 		foreach ( WC()->cart->get_cart() as $line ) {
-			$total += (float) wc_get_price_to_display( $line['data'] ) * (int) $line['quantity'];
+			$total += self::line_total( $line );
 		}
 		return $total;
 	}
@@ -190,7 +219,11 @@ class DZCOD_Cart {
 			$link  = $product->is_visible() ? $product->get_permalink( $line ) : '';
 			$meta  = wc_get_formatted_cart_item_data( $line, true );
 			$max   = $product->managing_stock() && ! $product->backorders_allowed() ? (int) $product->get_stock_quantity() : 0;
-			$price = (float) wc_get_price_to_display( $product );
+			$offer = DZCOD_Settings::offer_price( $product, $line['quantity'] );
+			$fresh = $offer ? wc_get_product( $product->get_id() ) : null;
+			$price = (float) wc_get_price_to_display( $fresh ? $fresh : $product );
+			$full  = $price * (int) $line['quantity'];
+			$total = $offer ? $offer['total'] : $full;
 			?>
 			<div class="dzcod-cart-item" data-key="<?php echo esc_attr( $key ); ?>">
 				<div class="dzcod-cart-thumb"><?php echo wp_kses_post( $product->get_image( 'woocommerce_gallery_thumbnail' ) ); ?></div>
@@ -213,7 +246,12 @@ class DZCOD_Cart {
 						<input type="number" class="dzcod-qty-input" value="<?php echo esc_attr( $line['quantity'] ); ?>" min="1" <?php echo $max ? 'max="' . esc_attr( $max ) . '"' : ''; ?> inputmode="numeric" aria-label="<?php echo esc_attr( $t['txt_quantity'] ); ?>">
 						<button type="button" class="dzcod-qty-btn" data-step="-1" aria-label="-">&minus;</button>
 					</div>
-					<div class="dzcod-cart-line"><?php echo wp_kses_post( wc_price( $price * (int) $line['quantity'] ) ); ?></div>
+					<div class="dzcod-cart-line">
+						<?php if ( $offer ) : ?>
+							<del><?php echo wp_kses_post( wc_price( $full ) ); ?></del>
+						<?php endif; ?>
+						<?php echo wp_kses_post( wc_price( $total ) ); ?>
+					</div>
 					<button type="button" class="dzcod-cart-remove" aria-label="<?php echo esc_attr( $t['txt_remove'] ); ?>" title="<?php echo esc_attr( $t['txt_remove'] ); ?>">&times;</button>
 				</div>
 			</div>

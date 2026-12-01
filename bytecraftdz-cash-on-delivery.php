@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ByteCraftDZ Cash on Delivery for WooCommerce
  * Description:       Highly customizable one-page Cash On Delivery order form for Algerian WooCommerce stores: 69 wilayas (or the previous 58), communes, per-wilaya home/stop-desk shipping, product variations, custom fields and full style control.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Author:            ByteCraftDZ
  * Author URI:        https://www.facebook.com/bytecraftdz
  * Requires at least: 6.0
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DZCOD_VERSION', '1.1.0' );
+define( 'DZCOD_VERSION', '1.1.1' );
 define( 'DZCOD_FILE', __FILE__ );
 define( 'DZCOD_PATH', plugin_dir_path( __FILE__ ) );
 define( 'DZCOD_URL', plugin_dir_url( __FILE__ ) );

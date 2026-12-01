@@ -81,6 +81,20 @@ class DZCOD_Leads {
 		}
 		set_transient( $rl_key, $count + 1, HOUR_IN_SECONDS );
 
+		// A save that arrives just after the order went through is not an abandoned order.
+		$recent = wc_get_orders(
+			array(
+				'billing_phone' => $phone,
+				'date_created'  => '>' . ( time() - 10 * MINUTE_IN_SECONDS ),
+				'limit'         => 1,
+				'return'        => 'ids',
+				'type'          => 'shop_order',
+			)
+		);
+		if ( $recent ) {
+			wp_send_json_success();
+		}
+
 		$product_id = absint( DZCOD_Settings::posted( 'product_id' ) );
 		$product    = $product_id ? wc_get_product( $product_id ) : null;
 		$data       = array(
@@ -94,6 +108,9 @@ class DZCOD_Leads {
 			'quantity'     => max( 1, absint( DZCOD_Settings::posted( 'quantity' ) ) ),
 			'cart'         => 'cart' === DZCOD_Settings::posted( 'mode' ) ? 1 : 0,
 		);
+		if ( $data['cart'] ) {
+			$data['cart_items'] = self::cart_summary();
+		}
 
 		$existing = self::find( $phone, $data['product_id'] );
 		$post     = array(
@@ -114,6 +131,22 @@ class DZCOD_Leads {
 			update_post_meta( $id, '_' . $key, $value );
 		}
 		wp_send_json_success();
+	}
+
+	/** "Name × qty, Name × qty" for the current cart. */
+	private static function cart_summary() {
+		if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+			return '';
+		}
+		$parts = array();
+		foreach ( WC()->cart->get_cart() as $line ) {
+			if ( empty( $line['data'] ) || ! $line['data'] instanceof WC_Product ) {
+				continue;
+			}
+			$qty     = (int) $line['quantity'];
+			$parts[] = wp_strip_all_tags( $line['data']->get_name() ) . ( $qty > 1 ? ' × ' . $qty : '' );
+		}
+		return implode( ', ', $parts );
 	}
 
 	/** Lead id for a phone (and product), or 0. */
@@ -261,6 +294,10 @@ class DZCOD_Leads {
 			echo '<td>';
 			if ( get_post_meta( $id, '_cart', true ) ) {
 				esc_html_e( 'Cart', 'bytecraftdz-cash-on-delivery' );
+				$items = (string) get_post_meta( $id, '_cart_items', true );
+				if ( '' !== $items ) {
+					echo ': ' . esc_html( $items );
+				}
 			} elseif ( $product ) {
 				echo '<a href="' . esc_url( get_permalink( $product->get_parent_id() ? $product->get_parent_id() : $product->get_id() ) ) . '" target="_blank">' . esc_html( $product->get_name() ) . '</a>' . ( $qty > 1 ? ' &times; ' . esc_html( (string) $qty ) : '' );
 			}

@@ -112,10 +112,12 @@ class DZCOD_Order {
 			if ( $product->managing_stock() && ! $product->backorders_allowed() && $qty > (int) $product->get_stock_quantity() ) {
 				self::fail( $t['txt_out_of_stock'] . ': ' . $product->get_name() );
 			}
+			$offer   = DZCOD_Settings::offer_price( $product, $qty );
 			$items[] = array(
 				'product' => $product,
 				'qty'     => $qty,
 				'args'    => ! empty( $line['variation'] ) ? array( 'variation' => $line['variation'] ) : array(),
+				'total'   => $offer ? $offer['total'] : null,
 			);
 		}
 		return $items;
@@ -280,6 +282,7 @@ class DZCOD_Order {
 				throw new Exception( $order->get_error_message() );
 			}
 
+			$offer_notes = array();
 			foreach ( $items as $line ) {
 				$args = $line['args'];
 				if ( isset( $line['total'] ) && null !== $line['total'] ) {
@@ -288,8 +291,11 @@ class DZCOD_Order {
 				}
 				$order->add_product( $line['product'], $line['qty'], $args );
 				if ( isset( $args['total'] ) ) {
-					$order->update_meta_data( '_dzcod_offer', $line['qty'] . ' / ' . wc_format_decimal( $line['total'] ) );
+					$offer_notes[] = ( count( $items ) > 1 ? $line['product']->get_name() . ': ' : '' ) . $line['qty'] . ' / ' . wc_format_decimal( $line['total'] );
 				}
+			}
+			if ( $offer_notes ) {
+				$order->update_meta_data( '_dzcod_offer', implode( ', ', $offer_notes ) );
 			}
 
 			$commune = isset( $data['commune'] ) ? $data['commune'] : '';
