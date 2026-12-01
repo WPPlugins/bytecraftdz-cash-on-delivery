@@ -1,0 +1,20 @@
+.dzcod-admin .dzcod-settings-form { max-width: 1200px; }
+.dzcod-admin .nav-tab-wrapper { margin-bottom: 12px; }
+
+.dzcod-fields-table td,
+.dzcod-fields-table th { vertical-align: middle; }
+.dzcod-fields-table .regular-text { width: 100%; max-width: 260px; }
+.dzcod-handle-col { width: 24px; }
+.dzcod-handle { cursor: move; color: #8c8f94; }
+.dzcod-field-row.ui-sortable-helper { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
+.dzcod-custom-row { background: #f6f7f7; }
+.dzcod-custom-options { display: block; width: 100%; margin-top: 6px; }
+.dzcod-remove-field { color: #b32d2e; }
+
+.dzcod-rates { max-width: 700px; }
+.dzcod-rates td,
+.dzcod-rates th { padding: 6px 10px; vertical-align: middle; }
+.dzcod-rates .small-text { width: 90px; }
+.dzcod-wilaya-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; max-width: 1100px; }
+.dzcod-company { margin: 12px 0; padding: 10px 14px; background: #fff; border: 1px solid #dcdcde; border-radius: 6px; max-width: 760px; }
+.dzcod-company summary { font-weight: 600; cursor: pointer; }
